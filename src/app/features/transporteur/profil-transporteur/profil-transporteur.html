@@ -1,0 +1,153 @@
+<div class="container auth-container-large">
+
+  <header class="page-header">
+    <h1>⚙️ Mon profil société</h1>
+    <p>Modifiez les informations de votre fiche</p>
+  </header>
+
+  <a [routerLink]="['/transporteur']" class="btn-back">
+    ← Retour au dashboard
+  </a>
+
+
+  <!-- Chargement -->
+  @if (chargement()) {
+    <div class="loading">⏳ Chargement de votre profil...</div>
+  }
+
+  <!-- Aucune fiche trouvée -->
+  @else if (!maFiche()) {
+    <div class="empty-state">
+      <p>❌ Aucune fiche société trouvée.</p>
+      <small>Contactez l'administrateur.</small>
+    </div>
+  }
+
+  <!-- Formulaire -->
+  @else {
+    <!-- Messages -->
+    @if (messageSucces()) {
+      <div class="alert alert-success">{{ messageSucces() }}</div>
+    }
+    @if (messageErreur()) {
+      <div class="alert alert-danger">{{ messageErreur() }}</div>
+    }
+
+    <form [formGroup]="profilForm" (ngSubmit)="onSubmit()" class="card auth-card">
+            <!-- Info non modifiable : nom de la société -->
+      <div class="info-box">
+        <span class="info-label">🏢 Société :</span>
+        <strong>{{ maFiche()!.nom }}</strong>
+        <small>(non modifiable)</small>
+      </div>
+
+
+      <!-- Switch disponibilité -->
+      <div class="form-group switch-group">
+        <label class="switch">
+          <input type="checkbox" formControlName="disponible" />
+          <span class="slider"></span>
+        </label>
+        <div>
+          <strong>Disponible aux nouvelles commandes</strong>
+          <small>Désactivez si vous êtes en pause</small>
+        </div>
+      </div>
+
+
+      <!-- Description -->
+      <div class="form-group">
+        <label for="description">Description *</label>
+        <textarea
+          id="description"
+          formControlName="description"
+          rows="3"
+          placeholder="Présentez votre société, vos services..."
+        ></textarea>
+        @if (f.description.touched && f.description.invalid) {
+          <small class="error">
+            @if (f.description.errors?.['required']) { Description obligatoire. }
+            @if (f.description.errors?.['minlength']) { Au moins 20 caractères. }
+          </small>
+        }
+      </div>
+
+
+      <!-- Téléphone + Prix (2 colonnes) -->
+      <div class="form-row">
+        <div class="form-group">
+          <label for="telephone">Téléphone *</label>
+          <input
+            id="telephone"
+            type="tel"
+            formControlName="telephone"
+            placeholder="+221 77 123 45 67"
+          />
+          @if (f.telephone.touched && f.telephone.invalid) {
+            <small class="error">
+              @if (f.telephone.errors?.['required']) { Téléphone obligatoire. }
+              @if (f.telephone.errors?.['pattern']) { Format invalide. }
+            </small>
+          }
+        </div>
+
+        <div class="form-group">
+          <label for="prixDepart">Prix de départ (FCFA) *</label>
+          <input
+            id="prixDepart"
+            type="number"
+            formControlName="prixDepart"
+            min="1000"
+            step="500"
+          />
+          @if (f.prixDepart.touched && f.prixDepart.invalid) {
+            <small class="error">Le prix doit être ≥ 1000 FCFA.</small>
+          }
+        </div>
+      </div>
+
+
+      <!-- URL image -->
+      <div class="form-group">
+        <label for="imageUrl">URL du logo <small>(optionnel)</small></label>
+        <input
+          id="imageUrl"
+          type="url"
+          formControlName="imageUrl"
+          placeholder="https://..."
+        />
+        <small class="info-helper">💡 Si vide, un logo sera généré automatiquement.</small>
+      </div>
+
+
+      <!-- Destinations (checkboxes) -->
+      <h2 class="section-title">📍 Destinations desservies *</h2>
+      <p class="section-help">Cochez les villes que vous desservez :</p>
+
+      <div class="checkboxes-grid">
+        @for (ville of villesProposees; track ville) {
+          <label class="checkbox-card" [class.checked]="estCochee(ville)">
+            <input
+              type="checkbox"
+              [checked]="estCochee(ville)"
+              (change)="toggleDestination(ville)"
+            />
+            <span>{{ ville }}</span>
+          </label>
+        }
+      </div>
+
+
+      <!-- Bouton submit -->
+      <button
+        type="submit"
+        class="btn btn-primary btn-submit"
+        [disabled]="profilForm.invalid || enregistrement()"
+      >
+        @if (enregistrement()) { Enregistrement... }
+        @else { 💾 Enregistrer les modifications }
+      </button>
+    </form>
+  }
+
+</div>

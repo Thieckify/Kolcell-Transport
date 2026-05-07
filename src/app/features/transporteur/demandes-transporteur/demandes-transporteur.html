@@ -1,0 +1,83 @@
+<div class="container">
+
+  <!-- En-tête -->
+  <header class="page-header">
+    <h1>📥 Mes demandes</h1>
+    <p>Acceptez ou refusez les commandes adressées à votre société</p>
+  </header>
+
+  <!-- Bouton retour dashboard -->
+  <a [routerLink]="['/transporteur']" class="btn-back">
+    ← Retour au dashboard
+  </a>
+
+  <!-- 3 états : chargement, vide, liste -->
+  @if (chargement()) {
+    <div class="loading">⏳ Chargement des demandes...</div>
+  }
+
+  @else if (demandesEnAttente().length === 0) {
+    <div class="empty-state">
+      <p>🎉 Aucune demande en attente !</p>
+      <small>Toutes vos commandes ont été traitées.</small>
+    </div>
+  }
+
+  @else {
+        <p class="results-count">
+      {{ demandesEnAttente().length }} demande(s) en attente
+    </p>
+
+    <div class="demandes-list">
+      @for (cmd of demandesEnAttente(); track cmd.id) {
+
+        <article class="demande-card card">
+
+          <!-- En-tête : ID + badge statut -->
+          <div class="demande-header">
+            <h3>Commande #{{ cmd.id }}</h3>
+            <span class="badge badge-warning">⏳ En attente</span>
+          </div>
+
+          <!-- Trajet -->
+          <div class="trajet">
+            <span>📍 <strong>{{ cmd.villeDepart }}</strong></span>
+            <span class="arrow">→</span>
+            <span>🏁 <strong>{{ cmd.villeArrivee }}</strong></span>
+          </div>
+
+          <!-- Détails -->
+          <div class="details">
+            <p><strong>👤 Client :</strong> {{ cmd.nomClient }}</p>
+            <p><strong>📞 Téléphone :</strong> {{ cmd.telephone }}</p>
+            <p><strong>📦 Colis :</strong> {{ cmd.description }} ({{ cmd.poids }} kg)</p>
+            <p><strong>📅 RDV :</strong> {{ cmd.dateRdv | date:'fullDate' }}</p>
+          </div>
+
+          <!-- Boutons d'action -->
+          <div class="actions">
+            <button
+              (click)="accepter(cmd)"
+              [disabled]="actionEnCours() === cmd.id"
+              class="btn btn-success"
+            >
+              @if (actionEnCours() === cmd.id) { Traitement... }
+              @else { ✅ Accepter }
+            </button>
+
+            <button
+              (click)="refuser(cmd)"
+              [disabled]="actionEnCours() === cmd.id"
+              class="btn btn-danger"
+            >
+              ❌ Refuser
+            </button>
+          </div>
+
+        </article>
+
+      }
+    </div>
+  }
+
+</div>

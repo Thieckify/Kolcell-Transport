@@ -1,0 +1,177 @@
+.page-header {
+  text-align: center;
+  margin-bottom: 1.5rem;
+
+  h1 { color: var(--color-primary); margin-bottom: 0.5rem; }
+  p  { color: var(--color-text-light); }
+}
+
+.btn-back {
+  display: inline-block;
+  margin-bottom: 1.5rem;
+  color: var(--color-primary);
+  text-decoration: none;
+  font-weight: 500;
+
+  &:hover { text-decoration: underline; }
+}
+
+
+// Onglets
+.tabs {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.tab {
+  background: transparent;
+  border: none;
+  padding: 0.7rem 1.2rem;
+  font-size: 1rem;
+  cursor: pointer;
+  color: var(--color-text-light);
+  border-bottom: 3px solid transparent;
+  transition: all 0.2s;
+
+  &:hover {
+    color: var(--color-primary);
+  }
+
+  &.active {
+    color: var(--color-primary);
+    border-bottom-color: var(--color-primary);
+    font-weight: 600;
+  }
+}
+
+
+// États
+.loading,
+.empty-state {
+  text-align: center;
+  padding: 3rem;
+  background: var(--color-white);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  font-size: 1.1rem;
+
+  small {
+    display: block;
+    color: var(--color-text-light);
+    margin-top: 0.5rem;
+  }
+}
+
+
+// Liste des cartes
+.livraisons-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 1.25rem;
+}
+
+.livraison-card {
+  padding: 1.25rem;
+  border-left: 4px solid;       // bordure colorée selon le statut
+  transition: transform 0.2s, box-shadow 0.2s;
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-lg);
+  }
+
+  // Couleur de bordure selon le statut
+  &.statut-acceptee  { border-left-color: var(--color-warning); }
+  &.statut-en_route  { border-left-color: var(--color-primary); }
+  &.statut-livree    { border-left-color: var(--color-success); }
+  &.statut-annulee   { border-left-color: var(--color-danger); }
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+
+  h3 { margin: 0; font-size: 1.1rem; }
+}
+
+
+// Badges colorés selon le statut
+.badge {
+  padding: 0.25rem 0.7rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  white-space: nowrap;
+
+  &.badge-acceptee  { background: #fef3c7; color: #92400e; }
+  &.badge-en_route  { background: #dbeafe; color: #1e40af; }
+  &.badge-livree    { background: #d1fae5; color: #065f46; }
+  &.badge-annulee   { background: #fee2e2; color: #991b1b; }
+}
+
+
+// Trajet
+.trajet {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.8rem;
+  background: var(--color-bg);
+  border-radius: var(--radius);
+  margin-bottom: 1rem;
+  font-size: 0.95rem;
+
+  .arrow {
+    color: var(--color-primary);
+    font-weight: bold;
+    font-size: 1.2rem;
+  }
+}
+
+
+// Détails
+.details {
+  margin-bottom: 1.25rem;
+
+  p {
+    margin: 0.4rem 0;
+    font-size: 0.9rem;
+  }
+}
+
+
+// Actions
+.actions {
+  display: flex;
+  gap: 0.6rem;
+
+  .btn {
+    flex: 1;
+    padding: 0.7rem;
+    font-size: 0.95rem;
+    border: none;
+    border-radius: var(--radius);
+    cursor: pointer;
+    color: white;
+    transition: background 0.2s;
+
+    &:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+  }
+
+  .btn-primary {
+    background: var(--color-primary);
+    &:hover:not(:disabled) { background: var(--color-primary-dark); }
+  }
+
+  .btn-success {
+    background: var(--color-success);
+    &:hover:not(:disabled) { background: #059669; }
+  }
+}

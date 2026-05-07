@@ -53,14 +53,26 @@ $border-color: #e5e7eb;       // gris clair pour les bordures
   .navbar-links {
     list-style: none;                                 // enlève les puces
     display: flex;                                    // liens en ligne
-    gap: 2rem;                                        // espace entre chaque lien
+    align-items: center;                              // alignement vertical
+    gap: 1.25rem;                                     // espace entre chaque lien
     margin: 0;
     padding: 0;
+
+    li {
+      flex-shrink: 0;                                 // empêche les items de rétrécir
+      white-space: nowrap;                            // empêche le texte de couper
+    }
+
+    // Spacer = pousse les éléments suivants à droite
+    .nav-spacer {
+      flex-grow: 1;
+    }
 
     a {
       color: $text-color;
       text-decoration: none;
       font-weight: 500;
+      white-space: nowrap;                            // texte sur une seule ligne
       transition: color 0.2s;                         // animation douce au survol
 
       &:hover {

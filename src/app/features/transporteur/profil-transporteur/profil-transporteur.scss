@@ -1,0 +1,255 @@
+.page-header {
+  text-align: center;
+  margin-bottom: 1.5rem;
+
+  h1 { color: var(--color-primary); margin-bottom: 0.5rem; }
+  p  { color: var(--color-text-light); }
+}
+
+.btn-back {
+  display: inline-block;
+  margin-bottom: 1.5rem;
+  color: var(--color-primary);
+  text-decoration: none;
+  font-weight: 500;
+
+  &:hover { text-decoration: underline; }
+}
+
+.loading,
+.empty-state {
+  text-align: center;
+  padding: 3rem;
+  background: var(--color-white);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+
+  small {
+    display: block;
+    color: var(--color-text-light);
+    margin-top: 0.5rem;
+  }
+}
+
+
+// Encadré non-modifiable
+.info-box {
+  background: var(--color-bg);
+  border-radius: var(--radius);
+  padding: 0.8rem 1rem;
+  margin-bottom: 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  border-left: 4px solid var(--color-primary);
+
+  .info-label {
+    color: var(--color-text-light);
+  }
+
+  small {
+    color: var(--color-text-light);
+    margin-left: auto;
+  }
+}
+
+
+// Bloc switch (disponible)
+.switch-group {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem;
+  background: var(--color-bg);
+  border-radius: var(--radius);
+  margin-bottom: 1.5rem;
+
+  small {
+    display: block;
+    color: var(--color-text-light);
+    font-size: 0.85rem;
+  }
+}
+
+
+// Switch iOS-like
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 50px;
+  height: 28px;
+  flex-shrink: 0;
+
+  input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+  }
+
+  .slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-color: #ccc;
+    border-radius: 28px;
+    transition: 0.3s;
+
+    &::before {
+      content: '';
+      position: absolute;
+      height: 22px;
+      width: 22px;
+      left: 3px;
+      bottom: 3px;
+      background-color: white;
+      border-radius: 50%;
+      transition: 0.3s;
+    }
+  }
+
+  input:checked + .slider {
+    background-color: var(--color-success);
+  }
+
+  input:checked + .slider::before {
+    transform: translateX(22px);
+  }
+}
+
+
+// Form-group classique
+.form-group {
+  margin-bottom: 1.25rem;
+
+  label {
+    display: block;
+    margin-bottom: 0.4rem;
+    font-weight: 500;
+  }
+
+  input, textarea {
+    width: 100%;
+    padding: 0.7rem;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    font-size: 1rem;
+    font-family: inherit;
+    transition: border-color 0.2s;
+
+    &:focus {
+      outline: none;
+      border-color: var(--color-primary);
+      box-shadow: 0 0 0 3px var(--color-primary-light);
+    }
+
+    &.ng-invalid.ng-touched {
+      border-color: var(--color-danger);
+    }
+  }
+
+  textarea { resize: vertical; }
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+
+  @media (max-width: 600px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.error {
+  display: block;
+  color: var(--color-danger);
+  margin-top: 0.3rem;
+  font-size: 0.85rem;
+}
+
+.info-helper {
+  display: block;
+  margin-top: 0.3rem;
+  color: var(--color-text-light);
+  font-size: 0.8rem;
+  font-style: italic;
+}
+
+.alert {
+  padding: 0.8rem 1rem;
+  border-radius: var(--radius);
+  margin-bottom: 1.25rem;
+
+  &.alert-success {
+    background: #d1fae5;
+    color: #065f46;
+    border: 1px solid var(--color-success);
+  }
+
+  &.alert-danger {
+    background: #fee2e2;
+    color: #991b1b;
+    border: 1px solid var(--color-danger);
+  }
+}
+
+
+// Section destinations
+.section-title {
+  font-size: 1.05rem;
+  color: var(--color-primary-dark);
+  border-bottom: 2px solid var(--color-primary-light);
+  padding-bottom: 0.4rem;
+  margin: 2rem 0 0.6rem;
+}
+
+.section-help {
+  color: var(--color-text-light);
+  font-size: 0.9rem;
+  margin-bottom: 0.8rem;
+}
+
+.checkboxes-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 0.6rem;
+  margin-bottom: 1.5rem;
+}
+
+.checkbox-card {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.6rem 0.8rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: all 0.15s;
+  background: white;
+
+  &:hover {
+    border-color: var(--color-primary);
+  }
+
+  &.checked {
+    border-color: var(--color-primary);
+    background: var(--color-primary-light);
+    font-weight: 500;
+  }
+
+  input[type="checkbox"] {
+    width: auto;
+    cursor: pointer;
+  }
+
+  span {
+    user-select: none;
+  }
+}
+
+.btn-submit {
+  width: 100%;
+  padding: 0.9rem;
+  font-size: 1rem;
+  margin-top: 1rem;
+}

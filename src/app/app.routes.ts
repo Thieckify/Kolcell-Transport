@@ -1,10 +1,5 @@
 import { Routes } from '@angular/router';
-import {
-  authGuard,
-  clientGuard,
-  transporteurGuard,
-  adminGuard
-} from './core/guards/auth.guard';
+import { authGuard, clientGuard, transporteurGuard, adminGuard } from './core/guards/auth.guard';
 
 export const routes: Routes = [
   // "" = page d'accueil → redirige vers /transporteurs automatiquement
@@ -27,7 +22,7 @@ export const routes: Routes = [
       ),
   },
 
-  // Transporteurs
+  // Transporteurs (vitrine publique)
   {
     path: 'transporteurs',
     loadComponent: () =>
@@ -43,20 +38,58 @@ export const routes: Routes = [
       ),
   },
 
-  // Commandes
+  // Commandes (client uniquement)
   {
     path: 'commandes/new',
     loadComponent: () =>
       import('./features/commandes/commande-create/commande-create').then((m) => m.CommandeCreate),
-    canActivate: [authGuard, clientGuard], // Seuls les clients connectés peuvent créer une commande
+    canActivate: [clientGuard], // Seuls les clients connectés peuvent créer une commande
   },
 
-  // Suivi
+  // Suivi (utilisateur connecté) — sera scindé plus tard en /mes-commandes et /transporteur/livraisons
   {
     path: 'suivi',
     loadComponent: () =>
       import('./features/suivi/suivi-livraison/suivi-livraison').then((m) => m.SuiviLivraison),
+    canActivate: [authGuard],
   },
+
+  // Espace transporteur (transporteurGuard)
+  {
+    path: 'transporteur',
+    canActivate: [transporteurGuard],
+    children: [
+      {
+        path: '', // /transporteur → dashboard
+        loadComponent: () =>
+          import('./features/transporteur/dashboard-transporteur/dashboard-transporteur').then(
+            (m) => m.DashboardTransporteur,
+          ),
+      },
+      {
+        path: 'demandes', // /transporteur/demandes → liste des demandes en attente
+        loadComponent: () =>
+          import('./features/transporteur/demandes-transporteur/demandes-transporteur').then(
+            (m) => m.DemandesTransporteur,
+          ),
+      },
+      {
+        path: 'livraisons', // /transporteur/livraisons → mes commandes acceptées
+        loadComponent: () =>
+          import('./features/transporteur/livraisons-transporteur/livraisons-transporteur').then(
+            (m) => m.LivraisonsTransporteur,
+          ),
+      },
+      {
+        path: 'profil', // /transporteur/profil → modifier ma fiche société
+        loadComponent: () =>
+          import('./features/transporteur/profil-transporteur/profil-transporteur').then(
+            (m) => m.ProfilTransporteur,
+          ),
+      },
+    ],
+  },
+  // Espace admin (adminGuard) — à activer dans une étape suivante
 
   // Toute URL inconnue → retour à l'accueil
   { path: '**', redirectTo: 'transporteurs' },

@@ -7,45 +7,14 @@
 
     <button class="navbar-toggle" (click)="toggleMenu()">☰</button>
 
-    <ul class="navbar-links" [class.open]="isMenuOpen">
+        <ul class="navbar-links" [class.open]="isMenuOpen">
 
-      <!-- Liens publics : visibles par tous -->
-      <li>
-        <a [routerLink]="['/transporteurs']" routerLinkActive="active">Transporteurs</a>
-      </li>
-
-      <!-- Liens visibles uniquement si CONNECTÉ -->
-      @if (authService.isLoggedIn()) {
+      <!-- ===== ESPACE PUBLIC (non connecté) ===== -->
+      @if (!authService.isLoggedIn()) {
         <li>
-          <a [routerLink]="['/commandes/new']" routerLinkActive="active">Nouvelle commande</a>
+          <a [routerLink]="['/transporteurs']" routerLinkActive="active">Transporteurs</a>
         </li>
-        <li>
-          <a [routerLink]="['/suivi']" routerLinkActive="active">Suivi livraison</a>
-        </li>
-
-        <!-- Lien Admin : visible UNIQUEMENT si rôle admin -->
-        @if (authService.isAdmin()) {
-          <li>
-            <a [routerLink]="['/admin']" routerLinkActive="active" class="link-admin">
-              👑 Admin
-            </a>
-          </li>
-        }
-      }
-
-      <li class="nav-spacer"></li>
-
-      <!-- État de connexion : 2 cas -->
-      @if (authService.isLoggedIn()) {
-        <!-- Cas connecté : nom + bouton déconnexion -->
-        <li class="user-info">
-          👤 {{ authService.currentProfile()?.nom ?? 'Utilisateur' }}
-        </li>
-        <li>
-          <button (click)="logout()" class="btn-logout">Déconnexion</button>
-        </li>
-      } @else {
-        <!-- Cas non connecté : login + register -->
+        <li class="nav-spacer"></li>
         <li>
           <a [routerLink]="['/login']" routerLinkActive="active">Connexion</a>
         </li>
@@ -53,6 +22,82 @@
           <a [routerLink]="['/register']" routerLinkActive="active" class="btn-login">
             Inscription
           </a>
+        </li>
+      }
+
+      <!-- ===== ESPACE CLIENT ===== -->
+      @else if (authService.isClient()) {
+        <li>
+          <a [routerLink]="['/transporteurs']" routerLinkActive="active">🚚 Transporteurs</a>
+        </li>
+        <li>
+          <a [routerLink]="['/commandes/new']" routerLinkActive="active">📦 Nouvelle commande</a>
+        </li>
+        <li>
+          <a [routerLink]="['/mes-commandes']" routerLinkActive="active">📋 Mes commandes</a>
+        </li>
+
+        <li class="nav-spacer"></li>
+
+        <li class="user-info">
+          👤 {{ authService.currentProfile()?.nom ?? 'Utilisateur' }}
+        </li>
+        <li>
+          <button (click)="logout()" class="btn-logout">Déconnexion</button>
+        </li>
+      }
+
+      <!-- ===== ESPACE TRANSPORTEUR ===== -->
+      @else if (authService.isTransporteur()) {
+        <li>
+          <a [routerLink]="['/transporteur']" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">
+            📊 Dashboard
+          </a>
+        </li>
+        <li>
+          <a [routerLink]="['/transporteur/demandes']" routerLinkActive="active">📥 Demandes</a>
+        </li>
+        <li>
+          <a [routerLink]="['/transporteur/livraisons']" routerLinkActive="active">🚚 Mes livraisons</a>
+        </li>
+        <li>
+          <a [routerLink]="['/transporteur/profil']" routerLinkActive="active">⚙️ Profil</a>
+        </li>
+
+        <li class="nav-spacer"></li>
+
+        <li class="user-info">
+          👤 {{ authService.currentProfile()?.nom ?? 'Transporteur' }}
+        </li>
+        <li>
+          <button (click)="logout()" class="btn-logout">Déconnexion</button>
+        </li>
+      }
+
+      <!-- ===== ESPACE ADMIN ===== -->
+      @else if (authService.isAdmin()) {
+        <li>
+          <a [routerLink]="['/admin']" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}" class="link-admin">
+            👑 Dashboard
+          </a>
+        </li>
+        <li>
+          <a [routerLink]="['/admin/utilisateurs']" routerLinkActive="active">👥 Utilisateurs</a>
+        </li>
+        <li>
+          <a [routerLink]="['/admin/transporteurs']" routerLinkActive="active">🚚 Transporteurs</a>
+        </li>
+        <li>
+          <a [routerLink]="['/admin/commandes']" routerLinkActive="active">📋 Commandes</a>
+        </li>
+
+        <li class="nav-spacer"></li>
+
+        <li class="user-info">
+          👤 {{ authService.currentProfile()?.nom ?? 'Admin' }}
+        </li>
+        <li>
+          <button (click)="logout()" class="btn-logout">Déconnexion</button>
         </li>
       }
 
