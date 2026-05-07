@@ -1,1 +1,115 @@
-/* You can add global styles to this file, and also import other style files */
+// ============================================
+// VARIABLES GLOBALES (réutilisables partout)
+// ============================================
+:root {
+  // Couleurs principales
+  --color-primary: #2563eb;
+  --color-primary-dark: #1e40af;
+  --color-primary-light: #dbeafe;
+
+  // Couleurs neutres
+  --color-text: #1f2937;
+  --color-text-light: #6b7280;
+  --color-bg: #f9fafb;
+  --color-white: #ffffff;
+  --color-border: #e5e7eb;
+
+  // Couleurs d'état
+  --color-success: #10b981;
+  --color-warning: #f59e0b;
+  --color-danger: #ef4444;
+
+  // Espacements
+  --radius: 0.5rem;
+  --shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+  --shadow-lg: 0 10px 25px rgba(0, 0, 0, 0.1);
+}
+
+// ============================================
+// RESET CSS — uniformiser tous les navigateurs
+// ============================================
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;  // largeur inclut padding+border (plus intuitif)
+}
+
+// ============================================
+// CORPS DE LA PAGE
+// ============================================
+html, body {
+  height: 100%;
+  font-family: 'Segoe UI', Tahoma, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--color-text);
+  background: var(--color-bg);
+  -webkit-font-smoothing: antialiased;  // texte plus net
+}
+
+// ============================================
+// LIENS
+// ============================================
+a {
+  color: var(--color-primary);
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+// ============================================
+// CLASSES UTILITAIRES (réutilisables partout)
+// ============================================
+
+// Conteneur centré avec largeur max
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem;
+}
+
+// Boutons
+.btn {
+  display: inline-block;
+  padding: 0.6rem 1.2rem;
+  border: none;
+  border-radius: var(--radius);
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+  text-decoration: none;
+
+  &:hover { transform: translateY(-1px); }
+  &:disabled { opacity: 0.5; cursor: not-allowed; }
+}
+
+.btn-primary {
+  background: var(--color-primary);
+  color: white;
+
+  &:hover { background: var(--color-primary-dark); }
+}
+
+.btn-secondary {
+  background: var(--color-white);
+  color: var(--color-text);
+  border: 1px solid var(--color-border);
+
+  &:hover { background: var(--color-bg); }
+}
+
+// Carte (box blanche avec ombre)
+.card {
+  background: var(--color-white);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 1.5rem;
+}
+
+// Titres
+h1 { font-size: 2rem; margin-bottom: 1rem; }
+h2 { font-size: 1.5rem; margin-bottom: 0.75rem; }
+h3 { font-size: 1.25rem; margin-bottom: 0.5rem; }

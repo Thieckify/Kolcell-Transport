@@ -1,0 +1,85 @@
+<div class="container">
+
+  <a [routerLink]="['/transporteurs']" class="btn-back">
+    ← Retour à la liste
+  </a>
+
+  <!-- 3 états : chargement, erreur, succès -->
+  @if (chargement()) {
+    <div class="loading">
+      <p>⏳ Chargement du transporteur...</p>
+    </div>
+  }
+
+  @else if (erreur() || !transporteur()) {
+    <div class="not-found">
+      <h1>😕 Transporteur introuvable</h1>
+      <p>{{ erreur() ?? "Le transporteur que vous cherchez n'existe pas." }}</p>
+      <a [routerLink]="['/transporteurs']" class="btn btn-primary">
+        Retour à la liste
+      </a>
+    </div>
+  }
+
+  @else {
+    <!-- ! = on dit à TypeScript "transporteur() n'est pas null ici" -->
+    <article class="detail-card">
+
+      <img
+        [src]="transporteur()!.imageUrl"
+        [alt]="transporteur()!.nom"
+        class="detail-image"
+      />
+
+      <div class="detail-body">
+
+        <div class="detail-header">
+          <h1>{{ transporteur()!.nom }}</h1>
+          <span
+            class="badge"
+            [class.badge-success]="transporteur()!.disponible"
+            [class.badge-danger]="!transporteur()!.disponible"
+          >
+            {{ transporteur()!.disponible ? 'Disponible' : 'Indisponible' }}
+          </span>
+        </div>
+
+        <p class="note">⭐ {{ transporteur()!.noteEtoiles }}/5</p>
+
+        <p class="description">{{ transporteur()!.description }}</p>
+
+        <section class="info-section">
+          <h2>📍 Destinations desservies</h2>
+          <div class="destinations">
+            @for (dest of transporteur()!.destinations; track dest) {
+              <span class="tag">{{ dest }}</span>
+            }
+          </div>
+        </section>
+
+        <section class="info-section">
+          <h2>📞 Contact</h2>
+          <p>{{ transporteur()!.telephone }}</p>
+        </section>
+
+        <section class="info-section">
+          <h2>💰 Tarif</h2>
+          <p class="prix-grand">À partir de {{ transporteur()!.prixDepart | number }} FCFA</p>
+        </section>
+
+        <!-- queryParams = on passe ?transporteurId=X dans l'URL
+             pour pré-remplir le formulaire de commande -->
+        <a
+          [routerLink]="['/commandes/new']"
+          [queryParams]="{ transporteurId: transporteur()!.id }"
+          class="btn btn-primary btn-large"
+          [class.disabled]="!transporteur()!.disponible"
+        >
+          📦 Commander avec ce transporteur
+        </a>
+
+      </div>
+    </article>
+  }
+
+</div>

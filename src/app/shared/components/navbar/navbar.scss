@@ -1,0 +1,154 @@
+// ================================
+// VARIABLES (réutilisables partout dans ce fichier)
+// ================================
+$primary-color: #2563eb;      // bleu principal
+$primary-dark: #1e40af;       // bleu foncé (hover)
+$text-color: #1f2937;         // gris foncé pour le texte
+$bg-color: #ffffff;           // fond blanc
+$border-color: #e5e7eb;       // gris clair pour les bordures
+
+// ================================
+// LA NAVBAR ELLE-MÊME
+// ================================
+.navbar {
+  background: $bg-color;                              // fond blanc
+  border-bottom: 1px solid $border-color;             // ligne grise en bas
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);         // ombre légère
+  position: sticky;                                   // reste collée en haut au scroll
+  top: 0;
+  z-index: 100;                                       // passe au-dessus du contenu
+
+  // Conteneur intérieur (centre le contenu et limite la largeur)
+  .navbar-container {
+    max-width: 1200px;
+    margin: 0 auto;                                   // centrage horizontal
+    padding: 1rem 2rem;
+    display: flex;                                    // les enfants en ligne
+    align-items: center;                              // centrés verticalement
+    justify-content: space-between;                   // logo à gauche, liens à droite
+  }
+
+  // Le logo / nom de la marque
+  .navbar-brand {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: $primary-color;
+    text-decoration: none;                            // enlève le soulignement du <a>
+
+    &:hover {                                         // & = .navbar-brand
+      color: $primary-dark;
+    }
+  }
+
+  // Bouton hamburger (caché par défaut, visible en mobile)
+  .navbar-toggle {
+    display: none;                                    // caché sur grand écran
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+  }
+
+  // La liste des liens
+  .navbar-links {
+    list-style: none;                                 // enlève les puces
+    display: flex;                                    // liens en ligne
+    gap: 2rem;                                        // espace entre chaque lien
+    margin: 0;
+    padding: 0;
+
+    a {
+      color: $text-color;
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.2s;                         // animation douce au survol
+
+      &:hover {
+        color: $primary-color;
+      }
+
+      // routerLinkActive ajoute la classe "active" sur le lien courant
+      &.active {
+        color: $primary-color;
+        border-bottom: 2px solid $primary-color;
+        padding-bottom: 0.25rem;
+      }
+
+      // Bouton "Connexion" stylé différemment
+      &.btn-login {
+        background: $primary-color;
+        color: white;
+        padding: 0.5rem 1rem;
+        border-radius: 0.5rem;
+
+        &:hover {
+          background: $primary-dark;
+          color: white;
+        }
+
+        // Pas de bordure sur le bouton login s'il est actif
+        &.active {
+          border-bottom: none;
+          padding-bottom: 0.5rem;
+        }
+      }
+    }
+  }
+}
+
+.user-info {
+  color: var(--color-text-light);
+  font-size: 0.95rem;
+  padding: 0.5rem 0.8rem;
+  display: flex;
+  align-items: center;
+}
+
+.btn-logout {
+  background: transparent;
+  color: var(--color-danger);
+  border: 1px solid var(--color-danger);
+  padding: 0.4rem 0.9rem;
+  border-radius: var(--radius);
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: all 0.2s;
+
+  &:hover {
+    background: var(--color-danger);
+    color: white;
+  }
+}
+
+.link-admin {
+  color: var(--color-warning) !important;
+  font-weight: 600;
+}
+
+// ================================
+// RESPONSIVE : sur mobile (< 768px)
+// ================================
+@media (max-width: 768px) {
+  .navbar {
+    .navbar-toggle {
+      display: block;                                 // bouton hamburger visible
+    }
+
+    .navbar-links {
+      display: none;                                  // liens cachés par défaut
+      position: absolute;
+      top: 100%;                                      // juste sous la navbar
+      left: 0;
+      right: 0;
+      flex-direction: column;                         // empilés verticalement
+      background: white;
+      padding: 1rem 2rem;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+
+      // Quand isMenuOpen=true → la classe "open" apparaît → menu visible
+      &.open {
+        display: flex;
+      }
+    }
+  }
+}

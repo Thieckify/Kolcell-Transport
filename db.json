@@ -1,0 +1,96 @@
+{
+  "transporteurs": [
+    {
+      "id": 1,
+      "nom": "Sahel Express",
+      "description": "Transport rapide et fiable entre Dakar et le nord du Sénégal.",
+      "destinations": ["Saint-Louis", "Louga", "Matam"],
+      "prixDepart": 5000,
+      "noteEtoiles": 4.5,
+      "imageUrl": "https://placehold.co/600x400/2563eb/white?text=Sahel+Express",
+      "telephone": "+221 77 123 45 67",
+      "disponible": true
+    },
+    {
+      "id": 2,
+      "nom": "Téranga Logistics",
+      "description": "Spécialiste du transport de marchandises lourdes.",
+      "destinations": ["Thiès", "Mbour", "Kaolack"],
+      "prixDepart": 7500,
+      "noteEtoiles": 4.2,
+      "imageUrl": "https://placehold.co/600x400/10b981/white?text=Teranga",
+      "telephone": "+221 77 234 56 78",
+      "disponible": true
+    },
+    {
+      "id": 3,
+      "nom": "Casamance Trans",
+      "description": "Liaison directe Dakar–Ziguinchor en moins de 8h.",
+      "destinations": ["Ziguinchor", "Kolda", "Sédhiou"],
+      "prixDepart": 12000,
+      "noteEtoiles": 4.8,
+      "imageUrl": "https://placehold.co/600x400/f59e0b/white?text=Casamance",
+      "telephone": "+221 77 345 67 89",
+      "disponible": false
+    },
+    {
+      "id": 4,
+      "nom": "Baobab Cargo",
+      "description": "Transport économique pour petits colis.",
+      "destinations": ["Touba", "Diourbel", "Kaffrine"],
+      "prixDepart": 3500,
+      "noteEtoiles": 3.9,
+      "imageUrl": "https://placehold.co/600x400/8b5cf6/white?text=Baobab",
+      "telephone": "+221 77 456 78 90",
+      "disponible": true
+    }
+  ],
+  "commandes": [
+    {
+      "id": 1001,
+      "userId": 2,
+      "nomClient": "Aminata Diop",
+      "telephone": "+221 77 111 22 33",
+      "villeDepart": "Dakar",
+      "villeArrivee": "Saint-Louis",
+      "description": "Carton de matériel électronique",
+      "poids": 15,
+      "dateRdv": "2026-05-03",
+      "transporteurId": 1,
+      "transporteurNom": "Sahel Express",
+      "statut": "en_route",
+      "dateCreation": "2026-05-01"
+    },
+    {
+      "id": 1002,
+      "userId": 2,
+      "nomClient": "Modou Fall",
+      "telephone": "+221 77 222 33 44",
+      "villeDepart": "Thiès",
+      "villeArrivee": "Mbour",
+      "description": "2 sacs de riz",
+      "poids": 50,
+      "dateRdv": "2026-05-02",
+      "transporteurId": 2,
+      "transporteurNom": "Téranga Logistics",
+      "statut": "livree",
+      "dateCreation": "2026-04-30"
+    }
+  ],
+  "users": [
+    {
+      "id": 1,
+      "email": "admin@kolcell.sn",
+      "password": "admin123",
+      "nom": "Administrateur",
+      "role": "admin"
+    },
+    {
+      "id": 2,
+      "email": "client@test.sn",
+      "password": "client123",
+      "nom": "Aminata Diop",
+      "role": "client"
+    }
+  ]
+}

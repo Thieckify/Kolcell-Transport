@@ -1,0 +1,224 @@
+<div class="container auth-container-large">
+
+  <header class="page-header">
+    <h1>📝 Inscription Transporteur</h1>
+    <p>Rejoignez Kolcell Transport et gérez vos livraisons</p>
+  </header>
+
+  <form [formGroup]="registerForm" (ngSubmit)="onSubmit()" class="card auth-card">
+
+    <!-- Messages succès / erreur -->
+    @if (messageSucces()) {
+      <div class="alert alert-success">{{ messageSucces() }}</div>
+    }
+    @if (messageErreur()) {
+      <div class="alert alert-danger">{{ messageErreur() }}</div>
+    }
+
+
+    <!-- Section 1 : informations personnelles -->
+    <h2 class="section-title">👤 Vos informations</h2>
+
+    <!-- Champ : nom du gérant -->
+    <div class="form-group">
+      <label for="nomGerant">Nom complet *</label>
+      <input
+        id="nomGerant"
+        type="text"
+        formControlName="nomGerant"
+        placeholder="Ex: Modou Diop"
+        autocomplete="name"
+      />
+      @if (f.nomGerant.touched && f.nomGerant.invalid) {
+        <small class="error">
+          @if (f.nomGerant.errors?.['required']) { Le nom est obligatoire. }
+          @if (f.nomGerant.errors?.['minlength']) { Au moins 3 caractères. }
+        </small>
+      }
+    </div>
+
+    <!-- Email + téléphone (2 colonnes) -->
+    <div class="form-row">
+      <div class="form-group">
+        <label for="email">Email *</label>
+        <input
+          id="email"
+          type="email"
+          formControlName="email"
+          placeholder="exemple@email.com"
+          autocomplete="email"
+        />
+        @if (f.email.touched && f.email.invalid) {
+          <small class="error">
+            @if (f.email.errors?.['required']) { L'email est obligatoire. }
+            @if (f.email.errors?.['email']) { Format invalide. }
+          </small>
+        }
+      </div>
+
+      <div class="form-group">
+        <label for="telephone">Téléphone *</label>
+        <input
+          id="telephone"
+          type="tel"
+          formControlName="telephone"
+          placeholder="+221 77 123 45 67"
+          autocomplete="tel"
+        />
+        @if (f.telephone.touched && f.telephone.invalid) {
+          <small class="error">
+            @if (f.telephone.errors?.['required']) { Le téléphone est obligatoire. }
+            @if (f.telephone.errors?.['pattern']) { Format invalide. }
+          </small>
+        }
+      </div>
+    </div>
+
+    <!-- Mot de passe + confirmation (2 colonnes) -->
+    <div class="form-row">
+      <div class="form-group">
+        <label for="password">Mot de passe *</label>
+        <input
+          id="password"
+          type="password"
+          formControlName="password"
+          placeholder="Au moins 6 caractères"
+          autocomplete="new-password"
+        />
+        @if (f.password.touched && f.password.invalid) {
+          <small class="error">
+            @if (f.password.errors?.['required']) { Mot de passe obligatoire. }
+            @if (f.password.errors?.['minlength']) { Au moins 6 caractères. }
+          </small>
+        }
+      </div>
+
+      <div class="form-group">
+        <label for="confirmPassword">Confirmer *</label>
+        <input
+          id="confirmPassword"
+          type="password"
+          formControlName="confirmPassword"
+          placeholder="Retapez le mot de passe"
+          autocomplete="new-password"
+        />
+        <!-- Erreur du champ OU erreur du groupe (validator croisé) -->
+        @if (f.confirmPassword.touched) {
+          @if (f.confirmPassword.errors?.['required']) {
+            <small class="error">La confirmation est obligatoire.</small>
+          }
+          @else if (registerForm.errors?.['passwordMismatch']) {
+            <small class="error">❌ Les mots de passe ne correspondent pas.</small>
+          }
+        }
+      </div>
+    </div>
+
+
+    <!-- Section 2 : informations société -->
+    <h2 class="section-title">🏢 Votre société</h2>
+
+    <!-- Champ : nom de la société -->
+    <div class="form-group">
+      <label for="nomSociete">Nom de la société *</label>
+      <input
+        id="nomSociete"
+        type="text"
+        formControlName="nomSociete"
+        placeholder="Ex: Sahel Express"
+      />
+      @if (f.nomSociete.touched && f.nomSociete.invalid) {
+        <small class="error">
+          @if (f.nomSociete.errors?.['required']) { Le nom est obligatoire. }
+          @if (f.nomSociete.errors?.['minlength']) { Au moins 3 caractères. }
+        </small>
+      }
+    </div>
+
+    <!-- Champ : description -->
+    <div class="form-group">
+      <label for="description">Description *</label>
+      <textarea
+        id="description"
+        formControlName="description"
+        rows="3"
+        placeholder="Présentez votre société, vos services, votre expérience..."
+      ></textarea>
+      @if (f.description.touched && f.description.invalid) {
+        <small class="error">
+          @if (f.description.errors?.['required']) { La description est obligatoire. }
+          @if (f.description.errors?.['minlength']) { Au moins 20 caractères. }
+        </small>
+      }
+    </div>
+
+    <!-- Prix de départ + URL image (2 colonnes) -->
+    <div class="form-row">
+      <div class="form-group">
+        <label for="prixDepart">Prix de départ (FCFA) *</label>
+        <input
+          id="prixDepart"
+          type="number"
+          formControlName="prixDepart"
+          min="1000"
+          step="500"
+        />
+        @if (f.prixDepart.touched && f.prixDepart.invalid) {
+          <small class="error">Le prix doit être ≥ 1000 FCFA.</small>
+        }
+      </div>
+
+      <div class="form-group">
+        <label for="imageUrl">URL du logo <small>(optionnel)</small></label>
+        <input
+          id="imageUrl"
+          type="url"
+          formControlName="imageUrl"
+          placeholder="https://..."
+        />
+        <small class="info-helper">💡 Si vide, un logo sera généré automatiquement.</small>
+      </div>
+    </div>
+
+
+    <!-- Section 3 : destinations (gérées par signal, hors formulaire) -->
+    <h2 class="section-title">📍 Destinations desservies *</h2>
+    <p class="section-help">Cochez les villes que vous desservez (au moins une) :</p>
+
+    <!-- Grille de cases cochables : .checked = ville sélectionnée -->
+    <div class="checkboxes-grid">
+      @for (ville of villesProposees; track ville) {
+        <label class="checkbox-card" [class.checked]="estCochee(ville)">
+          <input
+            type="checkbox"
+            [checked]="estCochee(ville)"
+            (change)="toggleDestination(ville)"
+          />
+          <span>{{ ville }}</span>
+        </label>
+      }
+    </div>
+
+
+    <!-- Bouton : désactivé si invalide, en cours, ou succès affiché -->
+    <button
+      type="submit"
+      class="btn btn-primary btn-submit"
+      [disabled]="registerForm.invalid || envoiEnCours() || messageSucces()"
+    >
+      @if (envoiEnCours()) { Création en cours... }
+      @else { 🚚 Créer mon compte transporteur }
+    </button>
+
+    <!-- Lien vers la page de connexion -->
+    <p class="auth-footer">
+      Déjà inscrit ?
+      <a [routerLink]="['/login']">Se connecter</a>
+    </p>
+    
+        <p class="auth-footer">
+      Vous êtes client ?
+      <a [routerLink]="['/register']">Inscription client</a>
+    </p>
+  </form>
+</div>

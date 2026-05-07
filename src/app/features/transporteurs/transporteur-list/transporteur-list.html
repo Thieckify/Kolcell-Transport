@@ -1,0 +1,86 @@
+<div class="container">
+
+  <header class="page-header">
+    <h1>🚚 Nos Transporteurs</h1>
+    <p>Trouvez le transporteur idéal pour votre destination</p>
+  </header>
+
+  <!-- Avec un signal, on décompose [(ngModel)] en lecture + écriture -->
+  <div class="search-bar">
+    <input
+      type="text"
+      placeholder="Rechercher par destination ou nom (ex: Saint-Louis, Téranga...)"
+      [ngModel]="recherche()"
+      (ngModelChange)="recherche.set($event)"
+      class="search-input"
+    />
+  </div>
+
+
+  <!-- 3 états possibles : chargement, erreur, succès -->
+  @if (chargement()) {
+    <div class="loading">
+      <p>⏳ Chargement des transporteurs...</p>
+    </div>
+  }
+
+  @else if (erreur()) {
+    <div class="error-box">
+      <p>❌ {{ erreur() }}</p>
+      <button (click)="chargerTransporteurs()" class="btn btn-primary">
+        Réessayer
+      </button>
+    </div>
+  }
+
+  @else {
+    <p class="results-count">
+      {{ transporteursFiltres().length }} transporteur(s) trouvé(s)
+    </p>
+
+    <div class="grid">
+      <!-- track t.id : clé unique obligatoire pour la performance -->
+      @for (t of transporteursFiltres(); track t.id) {
+        <article class="card transporteur-card">
+
+          <img [src]="t.imageUrl" [alt]="t.nom" class="card-image" />
+
+          <span
+            class="badge"
+            [class.badge-success]="t.disponible"
+            [class.badge-danger]="!t.disponible"
+          >
+            {{ t.disponible ? 'Disponible' : 'Indisponible' }}
+          </span>
+
+          <div class="card-body">
+            <h3>{{ t.nom }}</h3>
+            <p class="description">{{ t.description }}</p>
+
+            <div class="destinations">
+              @for (dest of t.destinations; track dest) {
+                <span class="tag">{{ dest }}</span>
+              }
+            </div>
+
+            <div class="card-info">
+              <!-- pipe number : formate avec séparateurs (5000 → "5 000") -->
+              <span class="prix">À partir de {{ t.prixDepart | number }} FCFA</span>
+              <span class="note">⭐ {{ t.noteEtoiles }}/5</span>
+            </div>
+
+            <a [routerLink]="['/transporteurs', t.id]" class="btn btn-primary">
+              Voir détails
+            </a>
+          </div>
+
+        </article>
+      }
+      @empty {
+        <p class="no-results">
+          😢 Aucun transporteur trouvé pour "<strong>{{ recherche() }}</strong>"
+        </p>
+      }
+    </div>
+  }
+</div>

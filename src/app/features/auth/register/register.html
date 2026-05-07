@@ -1,0 +1,152 @@
+<div class="container auth-container">
+  <header class="page-header">
+    <h1>📝 Créer un compte</h1>
+    <p>Rejoignez Kolcell Transport en quelques secondes</p>
+  </header>
+
+  <form [formGroup]="registerForm" (ngSubmit)="onSubmit()" class="card auth-card">
+    <!-- Messages succès / erreur -->
+    @if (messageSucces()) {
+      <div class="alert alert-success">{{ messageSucces() }}</div>
+    }
+    @if (messageErreur()) {
+      <div class="alert alert-danger">{{ messageErreur() }}</div>
+    }
+
+    <!-- Champ : nom -->
+    <div class="form-group">
+      <label for="nom">Nom complet *</label>
+      <input
+        id="nom"
+        type="text"
+        formControlName="nom"
+        placeholder="Ex: Aminata Diop"
+        autocomplete="name"
+      />
+      @if (f.nom.touched && f.nom.invalid) {
+        <small class="error">
+          @if (f.nom.errors?.['required']) {
+            Le nom est obligatoire.
+          }
+          @if (f.nom.errors?.['minlength']) {
+            Au moins 3 caractères.
+          }
+        </small>
+      }
+    </div>
+
+    <!-- Champ : téléphone -->
+    <div class="form-group">
+      <label for="telephone">Téléphone *</label>
+      <input
+        id="telephone"
+        type="tel"
+        formControlName="telephone"
+        placeholder="+221 77 123 45 67"
+        autocomplete="tel"
+      />
+      @if (f.telephone.touched && f.telephone.invalid) {
+        <small class="error">
+          @if (f.telephone.errors?.['required']) {
+            Le téléphone est obligatoire.
+          }
+          @if (f.telephone.errors?.['pattern']) {
+            Format invalide (ex: +221 77 123 45 67).
+          }
+        </small>
+      }
+    </div>
+
+    <!-- Champ : email -->
+    <div class="form-group">
+      <label for="email">Email *</label>
+      <input
+        id="email"
+        type="email"
+        formControlName="email"
+        placeholder="exemple@email.com"
+        autocomplete="email"
+      />
+      @if (f.email.touched && f.email.invalid) {
+        <small class="error">
+          @if (f.email.errors?.['required']) {
+            L'email est obligatoire.
+          }
+          @if (f.email.errors?.['email']) {
+            Format d'email invalide.
+          }
+        </small>
+      }
+    </div>
+
+    <!-- Champ : mot de passe -->
+    <div class="form-group">
+      <label for="password">Mot de passe *</label>
+      <input
+        id="password"
+        type="password"
+        formControlName="password"
+        placeholder="Au moins 6 caractères"
+        autocomplete="new-password"
+      />
+      @if (f.password.touched && f.password.invalid) {
+        <small class="error">
+          @if (f.password.errors?.['required']) {
+            Le mot de passe est obligatoire.
+          }
+          @if (f.password.errors?.['minlength']) {
+            Au moins 6 caractères.
+          }
+        </small>
+      }
+    </div>
+
+    <!-- Champ : confirmation mot de passe -->
+    <div class="form-group">
+      <label for="confirmPassword">Confirmer le mot de passe *</label>
+      <input
+        id="confirmPassword"
+        type="password"
+        formControlName="confirmPassword"
+        placeholder="Retapez le mot de passe"
+        autocomplete="new-password"
+      />
+      @if (f.confirmPassword.touched) {
+        <!-- Erreur de champ -->
+        @if (f.confirmPassword.errors?.['required']) {
+          <small class="error">La confirmation est obligatoire.</small>
+        }
+        <!-- Erreur du GROUPE (les 2 mots de passe diffèrent) -->
+        @else if (registerForm.errors?.['passwordMismatch']) {
+          <small class="error">❌ Les mots de passe ne correspondent pas.</small>
+        }
+      }
+    </div>
+
+    <!-- Bouton : désactivé si invalide, en cours, ou si succès affiché -->
+    <button
+      type="submit"
+      class="btn btn-primary btn-submit"
+      [disabled]="registerForm.invalid || envoiEnCours() || messageSucces()"
+    >
+      @if (envoiEnCours()) {
+        Création en cours...
+      } @else {
+        Créer mon compte
+      }
+    </button>
+
+    <!-- Lien vers login -->
+    <p class="auth-footer">
+      Déjà inscrit ?
+      <a [routerLink]="['/login']">Se connecter</a>
+    </p>
+    
+      
+
+    <p class="auth-footer">
+      Vous êtes transporteur ?
+      <a [routerLink]="['/register-transporteur']">Inscription pro</a>
+    </p>
+  </form>
+</div>

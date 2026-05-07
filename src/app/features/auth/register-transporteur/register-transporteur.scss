@@ -1,0 +1,167 @@
+.auth-container-large {
+  max-width: 750px;
+  margin: 2rem auto;
+}
+
+.page-header {
+  text-align: center;
+  margin-bottom: 2rem;
+
+  h1 { color: var(--color-primary); margin-bottom: 0.5rem; }
+  p  { color: var(--color-text-light); }
+}
+
+.auth-card {
+  padding: 2rem;
+}
+
+.section-title {
+  font-size: 1.15rem;
+  color: var(--color-primary-dark);
+  border-bottom: 2px solid var(--color-primary-light);
+  padding-bottom: 0.4rem;
+  margin: 2rem 0 1rem;
+
+  &:first-of-type { margin-top: 0; }
+}
+
+.section-help {
+  color: var(--color-text-light);
+  font-size: 0.9rem;
+  margin-bottom: 0.8rem;
+}
+
+.form-group {
+  margin-bottom: 1.25rem;
+
+  label {
+    display: block;
+    margin-bottom: 0.4rem;
+    font-weight: 500;
+  }
+
+  input, textarea {
+    width: 100%;
+    padding: 0.7rem;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    font-size: 1rem;
+    font-family: inherit;
+    transition: border-color 0.2s;
+
+    &:focus {
+      outline: none;
+      border-color: var(--color-primary);
+      box-shadow: 0 0 0 3px var(--color-primary-light);
+    }
+
+    &.ng-invalid.ng-touched {
+      border-color: var(--color-danger);
+    }
+  }
+
+  textarea { resize: vertical; }
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+
+  @media (max-width: 600px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.error {
+  display: block;
+  color: var(--color-danger);
+  margin-top: 0.3rem;
+  font-size: 0.85rem;
+}
+
+.info-helper {
+  display: block;
+  margin-top: 0.3rem;
+  color: var(--color-text-light);
+  font-size: 0.8rem;
+  font-style: italic;
+}
+
+.alert {
+  padding: 0.8rem 1rem;
+  border-radius: var(--radius);
+  margin-bottom: 1.25rem;
+
+  &.alert-success {
+    background: #d1fae5;
+    color: #065f46;
+    border: 1px solid var(--color-success);
+  }
+
+  &.alert-danger {
+    background: #fee2e2;
+    color: #991b1b;
+    border: 1px solid var(--color-danger);
+  }
+}
+
+// Grille de checkboxes pour les destinations
+.checkboxes-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 0.6rem;
+  margin-bottom: 1.5rem;
+}
+
+.checkbox-card {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.6rem 0.8rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: all 0.15s;
+  background: white;
+
+  &:hover {
+    border-color: var(--color-primary);
+  }
+
+  &.checked {
+    border-color: var(--color-primary);
+    background: var(--color-primary-light);
+    font-weight: 500;
+  }
+
+  input[type="checkbox"] {
+    width: auto;
+    cursor: pointer;
+  }
+
+  span {
+    user-select: none;
+  }
+}
+
+.btn-submit {
+  width: 100%;
+  padding: 0.9rem;
+  font-size: 1rem;
+  margin-top: 1rem;
+}
+
+.auth-footer {
+  text-align: center;
+  margin-top: 1.5rem;
+  color: var(--color-text-light);
+
+  a {
+    color: var(--color-primary);
+    font-weight: 500;
+    margin-left: 0.4rem;
+
+    &:hover { text-decoration: underline; }
+  }
+}

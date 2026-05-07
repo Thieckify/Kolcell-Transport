@@ -1,0 +1,119 @@
+<div class="container">
+
+  <header class="page-header">
+    <h1>📍 Suivi de mes livraisons</h1>
+    <p>Consultez l'état de vos commandes en temps réel</p>
+  </header>
+
+
+  <!-- Filtres par statut -->
+  <!-- Note : filtreStatut est un signal → on lit avec () et on écrit avec .set() -->
+  <div class="filters">
+    <button
+      class="filter-btn"
+      [class.active]="filtreStatut() === 'tous'"
+      (click)="filtreStatut.set('tous')"
+    >
+      Toutes ({{ compterParStatut('tous') }})
+    </button>
+
+    <button
+      class="filter-btn"
+      [class.active]="filtreStatut() === 'en_attente'"
+      (click)="filtreStatut.set('en_attente')"
+    >
+      ⏳ En attente ({{ compterParStatut('en_attente') }})
+    </button>
+
+        <button
+      class="filter-btn"
+      [class.active]="filtreStatut() === 'acceptee'"
+      (click)="filtreStatut.set('acceptee')"
+    >
+      👍 Acceptées ({{ compterParStatut('acceptee') }})
+    </button>
+
+    <button
+      class="filter-btn"
+      [class.active]="filtreStatut() === 'en_route'"
+      (click)="filtreStatut.set('en_route')"
+    >
+      🚚 En route ({{ compterParStatut('en_route') }})
+    </button>
+
+    <button
+      class="filter-btn"
+      [class.active]="filtreStatut() === 'livree'"
+      (click)="filtreStatut.set('livree')"
+    >
+      ✅ Livrées ({{ compterParStatut('livree') }})
+    </button>
+
+    <button
+      class="filter-btn"
+      [class.active]="filtreStatut() === 'annulee'"
+      (click)="filtreStatut.set('annulee')"
+    >
+      ❌ Annulées ({{ compterParStatut('annulee') }})
+    </button>
+  </div>
+
+
+  <!-- 3 états : chargement, erreur, succès -->
+  @if (chargement()) {
+    <div class="loading">
+      <p>⏳ Chargement des commandes...</p>
+    </div>
+  }
+
+  @else if (erreur()) {
+    <div class="error-box">
+      <p>❌ {{ erreur() }}</p>
+      <button (click)="chargerCommandes()" class="btn btn-primary">Réessayer</button>
+    </div>
+  }
+
+  @else {
+    <div class="commandes-list">
+      @for (cmd of commandesFiltrees(); track cmd.id) {
+
+        <article class="commande-card card" [attr.data-statut]="cmd.statut">
+
+          <div class="commande-header">
+            <div>
+              <h3>Commande #{{ cmd.id }}</h3>
+              <small>Créée le {{ cmd.dateCreation | date:'dd/MM/yyyy' }}</small>
+            </div>
+            <span class="statut-badge statut-{{ cmd.statut }}">
+              {{ iconeStatut(cmd.statut) }} {{ libelleStatut(cmd.statut) }}
+            </span>
+          </div>
+
+          <div class="trajet">
+            <div class="point depart">
+              <span class="point-label">📍 Départ</span>
+              <strong>{{ cmd.villeDepart }}</strong>
+            </div>
+            <div class="trajet-line"></div>
+            <div class="point arrivee">
+              <span class="point-label">🏁 Arrivée</span>
+              <strong>{{ cmd.villeArrivee }}</strong>
+            </div>
+          </div>
+
+          <div class="details">
+            <p><strong>Client :</strong> {{ cmd.nomClient }}</p>
+            <p><strong>Transporteur :</strong> {{ cmd.transporteurNom }}</p>
+            <p><strong>Colis :</strong> {{ cmd.description }} ({{ cmd.poids }} kg)</p>
+            <p><strong>Rendez-vous :</strong> {{ cmd.dateRdv | date:'fullDate' }}</p>
+          </div>
+
+        </article>
+
+      } @empty {
+        <p class="no-results">Aucune commande dans cette catégorie.</p>
+      }
+    </div>
+  }
+
+</div>
