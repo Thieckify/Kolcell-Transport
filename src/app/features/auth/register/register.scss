@@ -1,1 +1,401 @@
-@use '../login/login.scss';
+// ============================================
+// AUTH SPLIT LAYOUT — Register
+// (mêmes styles que login.scss + version wide pour le formulaire)
+// ============================================
+
+:host {
+  display: block;
+  margin: 0;
+  padding: 0;
+}
+
+.auth-split {
+  min-height: calc(100vh - 5rem);
+  display: grid;
+  grid-template-columns: 1fr;
+  background: var(--color-bg);
+
+  @media (min-width: 1024px) {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+
+// ============================================
+// HERO GAUCHE
+// ============================================
+.auth-hero {
+  position: relative;
+  overflow: hidden;
+  padding: var(--space-xl) var(--space-lg);
+  display: flex;
+  align-items: center;
+
+  @media (min-width: 1024px) {
+    padding: var(--space-3xl);
+  }
+}
+
+.hero-bg-gradient {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-dark) 100%);
+  z-index: 0;
+}
+
+.hero-halo {
+  position: absolute;
+  top: -10rem;
+  right: -8rem;
+  width: 24rem;
+  height: 24rem;
+  background: rgba(250, 204, 21, 0.25);
+  border-radius: 50%;
+  filter: blur(80px);
+  z-index: 1;
+  pointer-events: none;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  color: white;
+  max-width: 500px;
+  width: 100%;
+}
+
+.hero-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-2xl);
+  text-decoration: none;
+
+  &:hover { text-decoration: none; }
+
+  .hero-logo-icon {
+    width: 2.5rem;
+    height: 2.5rem;
+    background: white;
+    color: var(--color-primary);
+    font-weight: var(--font-bold);
+    border-radius: var(--radius-lg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: var(--text-lg);
+  }
+
+  .hero-logo-name {
+    color: white;
+    font-weight: var(--font-bold);
+    font-size: var(--text-lg);
+  }
+}
+
+.hero-title {
+  color: white;
+  font-size: var(--text-4xl);
+  font-weight: var(--font-extra);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  margin-bottom: var(--space-md);
+
+  @media (min-width: 1024px) {
+    font-size: 3.25rem;
+  }
+}
+
+.hero-subtitle {
+  color: rgba(255, 255, 255, 0.85);
+  font-size: var(--text-lg);
+  line-height: 1.6;
+  margin-bottom: var(--space-2xl);
+  max-width: 440px;
+}
+
+.hero-stats-card {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-md);
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: var(--radius-xl);
+  padding: var(--space-lg);
+  max-width: 440px;
+
+  .stat { text-align: center; }
+
+  .stat-num {
+    color: white;
+    font-size: var(--text-xl);
+    font-weight: var(--font-bold);
+    margin: 0 0 var(--space-xs) 0;
+  }
+
+  .stat-label {
+    color: rgba(255, 255, 255, 0.75);
+    font-size: var(--text-xs);
+    margin: 0;
+  }
+}
+
+
+// ============================================
+// FORMULAIRE DROITE
+// ============================================
+.auth-main {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-xl) var(--space-md);
+
+  @media (min-width: 1024px) {
+    padding: var(--space-2xl);
+  }
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 28rem;
+  background: white;
+  border: 1px solid var(--color-border-light);
+  border-radius: 32px;
+  box-shadow: var(--shadow-xl);
+  padding: var(--space-2xl);
+  animation: fadeUp 0.25s ease;
+
+  @media (min-width: 768px) {
+    padding: var(--space-3xl);
+  }
+
+  // Variante large pour le register (5 champs)
+  &.auth-card-wide {
+    max-width: 36rem;
+  }
+}
+
+.auth-card-head {
+  margin-bottom: var(--space-xl);
+
+  h2 {
+    font-size: var(--text-3xl);
+    font-weight: var(--font-bold);
+    letter-spacing: -0.02em;
+    margin: 0 0 var(--space-sm) 0;
+    color: var(--color-text);
+  }
+
+  p {
+    color: var(--color-text-light);
+    line-height: 1.6;
+    margin: 0;
+  }
+}
+
+
+// Alertes
+.auth-alert {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-sm);
+  padding: var(--space-md);
+  border-radius: var(--radius-lg);
+  margin-bottom: var(--space-md);
+  font-size: var(--text-sm);
+
+  span { font-size: var(--text-lg); flex-shrink: 0; }
+  p { margin: 0; line-height: 1.5; }
+
+  &.auth-alert-error {
+    background: var(--color-danger-light);
+    color: #991b1b;
+    border: 1px solid #fecaca;
+  }
+
+  &.auth-alert-success {
+    background: var(--color-success-light);
+    color: #065f46;
+    border: 1px solid #bbf7d0;
+  }
+}
+
+
+// Formulaire
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+// Grid 2 colonnes (desktop) → stack (mobile)
+.field-row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-md);
+
+  @media (min-width: 640px) {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.field {
+  label {
+    display: block;
+    font-size: var(--text-sm);
+    font-weight: var(--font-semibold);
+    color: var(--color-text);
+    margin-bottom: var(--space-sm);
+  }
+}
+
+.input-wrap {
+  position: relative;
+
+  .input-icon {
+    position: absolute;
+    left: var(--space-md);
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--color-text-light);
+    font-size: var(--text-base);
+    pointer-events: none;
+  }
+
+  input {
+    width: 100%;
+    height: 3.5rem;
+    padding: 0 var(--space-md) 0 2.75rem;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-xl);
+    background: var(--color-bg-soft);
+    font-size: var(--text-base);
+    font-family: inherit;
+    color: var(--color-text);
+    transition: all var(--transition-base);
+
+    &::placeholder { color: var(--color-text-light); }
+
+    &:focus {
+      outline: none;
+      background: white;
+      border-color: var(--color-primary);
+      box-shadow: 0 0 0 4px var(--color-primary-light);
+    }
+
+    &.ng-invalid.ng-touched {
+      border-color: var(--color-danger);
+    }
+  }
+
+  .input-toggle {
+    position: absolute;
+    right: var(--space-md);
+    top: 50%;
+    transform: translateY(-50%);
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    font-size: var(--text-lg);
+    color: var(--color-text-light);
+    padding: var(--space-xs);
+    border-radius: var(--radius-md);
+    min-width: 40px;
+    min-height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: opacity var(--transition-fast);
+
+    &:hover { opacity: 0.7; }
+  }
+}
+
+.input-wrap:has(.input-toggle) input {
+  padding-right: 3.5rem;
+}
+
+
+.field-error {
+  display: block;
+  color: var(--color-danger);
+  font-size: var(--text-xs);
+  margin-top: var(--space-xs);
+}
+
+
+// Liens form
+.form-link-center {
+  text-align: center;
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+
+  a {
+    color: var(--color-primary);
+    font-weight: var(--font-semibold);
+    margin-left: var(--space-xs);
+
+    &:hover { text-decoration: underline; }
+  }
+
+  &.pro-link a {
+    color: var(--color-accent-dark);
+    margin-left: 0;
+  }
+}
+
+
+// CTA principal
+.btn-cta {
+  width: 100%;
+  height: 3.5rem;
+  background: var(--color-primary);
+  color: white;
+  border: none;
+  border-radius: var(--radius-xl);
+  font-size: var(--text-base);
+  font-weight: var(--font-semibold);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+  box-shadow: 0 8px 16px rgba(21, 128, 61, 0.18);
+  transition: all var(--transition-base);
+
+  &:hover:not(:disabled) {
+    background: var(--color-primary-dark);
+    transform: scale(1.02);
+    box-shadow: 0 12px 20px rgba(21, 128, 61, 0.25);
+  }
+
+  &:active:not(:disabled) {
+    transform: scale(1);
+  }
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+}
+
+
+.spinner {
+  width: 1.25rem;
+  height: 1.25rem;
+  border: 2.5px solid rgba(255, 255, 255, 0.3);
+  border-top-color: white;
+  border-radius: 50%;
+  animation: spin 0.6s linear infinite;
+}
+
+
+@keyframes fadeUp {
+  from { transform: translateY(12px); opacity: 0; }
+  to   { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}

@@ -1,63 +1,193 @@
-<div class="container">
+<div class="dashboard-tr">
 
-  <!-- En-tête : bienvenue + nom société -->
-  <header class="page-header">
-    <h1>📊 Bonjour {{ authService.currentProfile()?.nom ?? 'Transporteur' }}</h1>
+  <!-- ============ HEADER CHALEUREUX ============ -->
+  <header class="dash-header">
+    <div class="dash-header-text">
+      <h1>
+        Bonjour {{ authService.currentProfile()?.nom ?? 'Transporteur' }}
+        <span class="wave">👋</span>
+      </h1>
+      @if (maFicheTransporteur()) {
+        <p>
+          Voici un aperçu de l'activité de votre société
+          <strong>{{ maFicheTransporteur()!.nom }}</strong>.
+        </p>
+      } @else {
+        <p>Votre fiche société n'a pas été trouvée.</p>
+      }
+    </div>
 
     @if (maFicheTransporteur()) {
-      <p>Tableau de bord de <strong>{{ maFicheTransporteur()!.nom }}</strong></p>
-    } @else {
-      <p>Votre fiche société n'a pas été trouvée.</p>
+      <div class="dash-period">
+        <span class="period-icon">📅</span>
+        <span>30 derniers jours</span>
+      </div>
     }
   </header>
 
-  <!-- État de chargement -->
+
   @if (chargement()) {
     <div class="loading">⏳ Chargement de votre dashboard...</div>
   } @else {
-        <!-- Grille des KPIs -->
-    <div class="kpi-grid">
 
-      <div class="kpi-card kpi-blue">
-        <div class="kpi-icon">📥</div>
-        <div class="kpi-value">{{ nbDemandes() }}</div>
-        <div class="kpi-label">Demandes en attente</div>
-      </div>
 
-      <div class="kpi-card kpi-orange">
-        <div class="kpi-icon">🚚</div>
-        <div class="kpi-value">{{ nbEnCours() }}</div>
-        <div class="kpi-label">En cours</div>
-      </div>
+    <!-- ============ INDICATEURS PRINCIPAUX ============ -->
+    <h2 class="section-title">Indicateurs principaux</h2>
 
-      <div class="kpi-card kpi-green">
-        <div class="kpi-icon">✅</div>
-        <div class="kpi-value">{{ nbLivrees() }}</div>
-        <div class="kpi-label">Livrées</div>
-      </div>
+    <div class="kpi-grid kpi-grid-4">
 
-      <div class="kpi-card kpi-yellow">
-        <div class="kpi-icon">⭐</div>
-        <div class="kpi-value">
-          {{ maFicheTransporteur()?.noteEtoiles ?? 0 }}/5
+      <article class="kpi-card">
+        <div class="kpi-info">
+          <p class="kpi-label">Demandes reçues</p>
+          <h3 class="kpi-value">{{ nbDemandes() }}</h3>
+          <div class="kpi-trend">
+            <span class="trend-badge trend-up">↗ Nouveau</span>
+          </div>
         </div>
-        <div class="kpi-label">Note moyenne</div>
+        <div class="kpi-icon-circle bg-yellow">📥</div>
+      </article>
+
+      <article class="kpi-card">
+        <div class="kpi-info">
+          <p class="kpi-label">Livraisons en cours</p>
+          <h3 class="kpi-value">{{ nbEnCours() }}</h3>
+          <div class="kpi-trend">
+            <span class="trend-badge trend-info">En traitement</span>
+          </div>
+        </div>
+        <div class="kpi-icon-circle bg-purple">🚚</div>
+      </article>
+
+      <article class="kpi-card">
+        <div class="kpi-info">
+          <p class="kpi-label">Livraisons livrées</p>
+          <h3 class="kpi-value">{{ nbLivrees() }}</h3>
+          <div class="kpi-trend">
+            <span class="trend-badge trend-up">Terminées</span>
+          </div>
+        </div>
+        <div class="kpi-icon-circle bg-green">✅</div>
+      </article>
+
+      <article class="kpi-card">
+        <div class="kpi-info">
+          <p class="kpi-label">Note moyenne</p>
+          <h3 class="kpi-value">
+            {{ maFicheTransporteur()?.noteEtoiles ?? 0 }} <small>/5</small>
+          </h3>
+          <div class="kpi-trend">
+            <span class="trend-badge trend-yellow">⭐ Évaluation</span>
+          </div>
+        </div>
+        <div class="kpi-icon-circle bg-amber">⭐</div>
+      </article>
+
+    </div>
+
+
+    <!-- ============ INDICATEURS AVANCÉS ============ -->
+    <h2 class="section-title">Indicateurs avancés</h2>
+
+    <div class="kpi-grid kpi-grid-3">
+
+      <article class="kpi-card kpi-card-wide">
+        <div class="kpi-info">
+          <p class="kpi-label">Chiffre d'affaires total</p>
+          <h3 class="kpi-value">{{ caTotal() | number }} <small>FCFA</small></h3>
+          <div class="kpi-trend">
+            <span class="trend-badge trend-up">💰 Livrées</span>
+          </div>
+        </div>
+        <div class="kpi-icon-circle bg-green">💰</div>
+      </article>
+
+      <article class="kpi-card kpi-card-wide">
+        <div class="kpi-info">
+          <p class="kpi-label">Taux d'acceptation</p>
+          <h3 class="kpi-value">{{ tauxAcceptation() }}<small>%</small></h3>
+          <div class="kpi-trend">
+            <span class="trend-badge trend-info">🎯 Performance</span>
+          </div>
+        </div>
+        <div class="kpi-icon-circle bg-blue">🎯</div>
+      </article>
+
+      <article class="kpi-card kpi-card-wide">
+        <div class="kpi-info">
+          <p class="kpi-label">Total commandes</p>
+          <h3 class="kpi-value">{{ commandes().length }}</h3>
+          <div class="kpi-trend">
+            <span class="trend-badge">📦 Historique</span>
+          </div>
+        </div>
+        <div class="kpi-icon-circle bg-purple">📦</div>
+      </article>
+
+    </div>
+
+
+    <!-- ============ ANALYTICS ============ -->
+    <h2 class="section-title">Analytics</h2>
+
+    <div class="charts-row">
+
+      <div class="chart-card chart-card-large">
+        <div class="chart-card-head">
+          <h3>Évolution des commandes</h3>
+          <small>30 derniers jours</small>
+        </div>
+        <div class="chart-area">
+          <canvas id="chart-barres"></canvas>
+        </div>
+      </div>
+
+      <div class="chart-card chart-card-small">
+        <div class="chart-card-head">
+          <h3>Répartition par statut</h3>
+          <small>Toutes les commandes</small>
+        </div>
+        <div class="chart-area chart-area-donut">
+          <canvas id="chart-donut"></canvas>
+        </div>
       </div>
 
     </div>
 
-        <!-- Boutons d'action rapide -->
-    <div class="actions">
-      <a [routerLink]="['/transporteur/demandes']" class="btn btn-primary">
-        📥 Voir mes demandes
+
+    <!-- ============ ACTIONS RAPIDES ============ -->
+    <h2 class="section-title">Actions rapides</h2>
+
+    <div class="actions-row">
+
+      <a [routerLink]="['/transporteur/demandes']" class="action-card action-primary">
+        <div class="action-icon bg-yellow">📥</div>
+        <div class="action-text">
+          <strong>Demandes en attente</strong>
+          <small>Voir et répondre aux nouvelles demandes</small>
+        </div>
+        <span class="action-arrow">→</span>
       </a>
-      <a [routerLink]="['/transporteur/livraisons']" class="btn btn-secondary">
-        🚚 Mes livraisons
+
+      <a [routerLink]="['/transporteur/livraisons']" class="action-card">
+        <div class="action-icon bg-blue">🚚</div>
+        <div class="action-text">
+          <strong>Mes livraisons</strong>
+          <small>Suivre et gérer vos livraisons</small>
+        </div>
+        <span class="action-arrow">→</span>
       </a>
-      <a [routerLink]="['/transporteur/profil']" class="btn btn-secondary">
-        ⚙️ Mon profil
+
+      <a [routerLink]="['/transporteur/profil']" class="action-card">
+        <div class="action-icon bg-purple">⚙️</div>
+        <div class="action-text">
+          <strong>Profil société</strong>
+          <small>Gérer les informations de votre société</small>
+        </div>
+        <span class="action-arrow">→</span>
       </a>
+
     </div>
+
   }
 
 </div>

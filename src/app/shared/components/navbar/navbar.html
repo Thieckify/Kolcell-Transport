@@ -1,26 +1,40 @@
 <nav class="navbar">
   <div class="navbar-container">
-
-    <a class="navbar-brand" [routerLink]="['/transporteurs']">
-      🚚 Kolcell Transport
+    <a class="navbar-brand" [routerLink]="['/']">
+      <span class="brand-logo">K</span>
+      <span class="brand-name">Kolcell Transport</span>
     </a>
 
     <button class="navbar-toggle" (click)="toggleMenu()">☰</button>
 
-        <ul class="navbar-links" [class.open]="isMenuOpen">
-
+    <ul class="navbar-links" [class.open]="isMenuOpen">
       <!-- ===== ESPACE PUBLIC (non connecté) ===== -->
       @if (!authService.isLoggedIn()) {
+        <li>
+          <a
+            [routerLink]="['/']"
+            routerLinkActive="active"
+            [routerLinkActiveOptions]="{ exact: true }"
+          >
+            Accueil
+          </a>
+        </li>
         <li>
           <a [routerLink]="['/transporteurs']" routerLinkActive="active">Transporteurs</a>
         </li>
         <li class="nav-spacer"></li>
         <li>
-          <a [routerLink]="['/login']" routerLinkActive="active">Connexion</a>
+          <a [routerLink]="['/login']" routerLinkActive="active" class="btn-nav-secondary">
+            Connexion
+          </a>
         </li>
         <li>
-          <a [routerLink]="['/register']" routerLinkActive="active" class="btn-login">
-            Inscription
+          <a
+            [routerLink]="['/register-transporteur']"
+            routerLinkActive="active"
+            class="btn-nav-primary"
+          >
+            Devenir transporteur
           </a>
         </li>
       }
@@ -36,11 +50,26 @@
         <li>
           <a [routerLink]="['/mes-commandes']" routerLinkActive="active">📋 Mes commandes</a>
         </li>
+        <li>
+          <a [routerLink]="['/profil-client']" routerLinkActive="active">⚙️ Mon profil</a>
+        </li>
 
         <li class="nav-spacer"></li>
 
-        <li class="user-info">
-          👤 {{ authService.currentProfile()?.nom ?? 'Utilisateur' }}
+        <li class="user-info">👤 {{ authService.currentProfile()?.nom ?? 'Utilisateur' }}</li>
+
+        <!-- Cloche notifications -->
+        <li class="notif-bell-wrapper">
+          <button class="notif-bell" (click)="toggleDropdown()" aria-label="Notifications">
+            🔔
+            @if (nbNonLues() > 0) {
+              <span class="notif-badge">{{ nbNonLues() }}</span>
+            }
+          </button>
+
+          @if (dropdownOuvert()) {
+            <app-notifications-dropdown (fermer)="fermerDropdown()"></app-notifications-dropdown>
+          }
         </li>
         <li>
           <button (click)="logout()" class="btn-logout">Déconnexion</button>
@@ -50,7 +79,11 @@
       <!-- ===== ESPACE TRANSPORTEUR ===== -->
       @else if (authService.isTransporteur()) {
         <li>
-          <a [routerLink]="['/transporteur']" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">
+          <a
+            [routerLink]="['/transporteur']"
+            routerLinkActive="active"
+            [routerLinkActiveOptions]="{ exact: true }"
+          >
             📊 Dashboard
           </a>
         </li>
@@ -58,7 +91,9 @@
           <a [routerLink]="['/transporteur/demandes']" routerLinkActive="active">📥 Demandes</a>
         </li>
         <li>
-          <a [routerLink]="['/transporteur/livraisons']" routerLinkActive="active">🚚 Mes livraisons</a>
+          <a [routerLink]="['/transporteur/livraisons']" routerLinkActive="active"
+            >🚚 Mes livraisons</a
+          >
         </li>
         <li>
           <a [routerLink]="['/transporteur/profil']" routerLinkActive="active">⚙️ Profil</a>
@@ -66,8 +101,20 @@
 
         <li class="nav-spacer"></li>
 
-        <li class="user-info">
-          👤 {{ authService.currentProfile()?.nom ?? 'Transporteur' }}
+        <li class="user-info">👤 {{ authService.currentProfile()?.nom ?? 'Transporteur' }}</li>
+
+        <!-- Cloche notifications -->
+        <li class="notif-bell-wrapper">
+          <button class="notif-bell" (click)="toggleDropdown()" aria-label="Notifications">
+            🔔
+            @if (nbNonLues() > 0) {
+              <span class="notif-badge">{{ nbNonLues() }}</span>
+            }
+          </button>
+
+          @if (dropdownOuvert()) {
+            <app-notifications-dropdown (fermer)="fermerDropdown()"></app-notifications-dropdown>
+          }
         </li>
         <li>
           <button (click)="logout()" class="btn-logout">Déconnexion</button>
@@ -77,7 +124,12 @@
       <!-- ===== ESPACE ADMIN ===== -->
       @else if (authService.isAdmin()) {
         <li>
-          <a [routerLink]="['/admin']" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}" class="link-admin">
+          <a
+            [routerLink]="['/admin']"
+            routerLinkActive="active"
+            [routerLinkActiveOptions]="{ exact: true }"
+            class="link-admin"
+          >
             👑 Dashboard
           </a>
         </li>
@@ -93,14 +145,25 @@
 
         <li class="nav-spacer"></li>
 
-        <li class="user-info">
-          👤 {{ authService.currentProfile()?.nom ?? 'Admin' }}
+        <li class="user-info">👤 {{ authService.currentProfile()?.nom ?? 'Admin' }}</li>
+
+        <!-- Cloche notifications -->
+        <li class="notif-bell-wrapper">
+          <button class="notif-bell" (click)="toggleDropdown()" aria-label="Notifications">
+            🔔
+            @if (nbNonLues() > 0) {
+              <span class="notif-badge">{{ nbNonLues() }}</span>
+            }
+          </button>
+
+          @if (dropdownOuvert()) {
+            <app-notifications-dropdown (fermer)="fermerDropdown()"></app-notifications-dropdown>
+          }
         </li>
         <li>
           <button (click)="logout()" class="btn-logout">Déconnexion</button>
         </li>
       }
-
     </ul>
   </div>
 </nav>

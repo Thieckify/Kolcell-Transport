@@ -1,177 +1,274 @@
-.page-header {
-  text-align: center;
-  margin-bottom: 1.5rem;
+// ============================================
+// LIVRAISONS TRANSPORTEUR — Même pattern que Mes Commandes
+// ============================================
 
-  h1 { color: var(--color-primary); margin-bottom: 0.5rem; }
-  p  { color: var(--color-text-light); }
-}
+.commandes-page {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: var(--space-xl) var(--space-md);
 
-.btn-back {
-  display: inline-block;
-  margin-bottom: 1.5rem;
-  color: var(--color-primary);
-  text-decoration: none;
-  font-weight: 500;
-
-  &:hover { text-decoration: underline; }
+  @media (min-width: 768px) {
+    padding: var(--space-2xl) var(--space-lg);
+  }
 }
 
 
-// Onglets
+// HEADER
+.page-head {
+  margin-bottom: var(--space-xl);
+
+  .back-link {
+    display: inline-block;
+    margin-bottom: var(--space-md);
+    color: var(--color-text-light);
+    font-size: var(--text-sm);
+    font-weight: var(--font-medium);
+    text-decoration: none;
+
+    &:hover {
+      color: var(--color-primary);
+      text-decoration: none;
+    }
+  }
+
+  .page-head-text {
+    h1 {
+      font-size: var(--text-3xl);
+      font-weight: var(--font-bold);
+      letter-spacing: -0.02em;
+      margin: 0 0 var(--space-xs) 0;
+    }
+
+    p { color: var(--color-text-light); margin: 0; }
+  }
+}
+
+
+// TABS
 .tabs {
   display: flex;
-  gap: 0.5rem;
-  margin-bottom: 1.5rem;
+  gap: var(--space-md);
   border-bottom: 1px solid var(--color-border);
+  margin-bottom: var(--space-xl);
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
 }
 
 .tab {
   background: transparent;
   border: none;
-  padding: 0.7rem 1.2rem;
-  font-size: 1rem;
-  cursor: pointer;
+  padding: var(--space-md) 0;
+  font-size: var(--text-base);
+  font-weight: var(--font-medium);
   color: var(--color-text-light);
+  cursor: pointer;
   border-bottom: 3px solid transparent;
-  transition: all 0.2s;
+  margin-bottom: -1px;
+  transition: all var(--transition-base);
+  white-space: nowrap;
 
-  &:hover {
-    color: var(--color-primary);
-  }
+  &:hover { color: var(--color-text); }
 
   &.active {
     color: var(--color-primary);
     border-bottom-color: var(--color-primary);
-    font-weight: 600;
+    font-weight: var(--font-semibold);
   }
+
+  .tab-count {
+    color: var(--color-text-light);
+    font-weight: var(--font-normal);
+    margin-left: var(--space-xs);
+  }
+
+  &.active .tab-count { color: var(--color-primary); }
 }
 
 
-// États
-.loading,
+// ÉTATS
+.loading {
+  text-align: center;
+  padding: var(--space-3xl);
+  background: white;
+  border-radius: 28px;
+  box-shadow: var(--shadow-sm);
+  color: var(--color-text-light);
+  font-size: var(--text-lg);
+}
+
 .empty-state {
   text-align: center;
-  padding: 3rem;
-  background: var(--color-white);
-  border-radius: var(--radius);
-  box-shadow: var(--shadow);
-  font-size: 1.1rem;
+  padding: var(--space-3xl) var(--space-md);
+  background: white;
+  border-radius: 28px;
+  border: 1px solid var(--color-border-light);
 
-  small {
-    display: block;
-    color: var(--color-text-light);
-    margin-top: 0.5rem;
+  .empty-icon { font-size: 3rem; margin-bottom: var(--space-md); }
+  h3 { font-size: var(--text-xl); margin: 0 0 var(--space-sm) 0; }
+  p { color: var(--color-text-light); margin: 0; }
+}
+
+
+// GRILLE
+.commandes-grid {
+  display: grid;
+  gap: var(--space-md);
+  grid-template-columns: 1fr;
+
+  @media (min-width: 768px) {
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-lg);
   }
 }
 
 
-// Liste des cartes
-.livraisons-list {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
-  gap: 1.25rem;
-}
-
-.livraison-card {
-  padding: 1.25rem;
-  border-left: 4px solid;       // bordure colorée selon le statut
-  transition: transform 0.2s, box-shadow 0.2s;
+// CARTE
+.cmd-card {
+  background: white;
+  border: 1px solid var(--color-border-light);
+  border-radius: 28px;
+  padding: var(--space-lg);
+  box-shadow: var(--shadow-xs);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  transition: all var(--transition-base);
 
   &:hover {
-    transform: translateY(-2px);
     box-shadow: var(--shadow-lg);
+    transform: translateY(-2px);
   }
 
-  // Couleur de bordure selon le statut
-  &.statut-acceptee  { border-left-color: var(--color-warning); }
-  &.statut-en_route  { border-left-color: var(--color-primary); }
-  &.statut-livree    { border-left-color: var(--color-success); }
-  &.statut-annulee   { border-left-color: var(--color-danger); }
+  @media (min-width: 768px) { padding: var(--space-xl); }
 }
 
-.card-header {
+.cmd-card-head {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 1rem;
-
-  h3 { margin: 0; font-size: 1.1rem; }
+  gap: var(--space-sm);
 }
 
+.cmd-id {
+  font-size: var(--text-sm);
+  font-weight: var(--font-semibold);
+  color: var(--color-text-light);
+  letter-spacing: 0.02em;
+}
 
-// Badges colorés selon le statut
-.badge {
-  padding: 0.25rem 0.7rem;
-  border-radius: 999px;
-  font-size: 0.8rem;
-  font-weight: 600;
+.cmd-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.25rem 0.75rem;
+  border-radius: var(--radius-full);
+  font-size: var(--text-xs);
+  font-weight: var(--font-semibold);
   white-space: nowrap;
 
-  &.badge-acceptee  { background: #fef3c7; color: #92400e; }
-  &.badge-en_route  { background: #dbeafe; color: #1e40af; }
-  &.badge-livree    { background: #d1fae5; color: #065f46; }
-  &.badge-annulee   { background: #fee2e2; color: #991b1b; }
+  &.cmd-badge-en_attente { background: #fef3c7; color: #b45309; }
+  &.cmd-badge-acceptee   { background: #dbeafe; color: #1d4ed8; }
+  &.cmd-badge-en_route   { background: #ede9fe; color: #6d28d9; }
+  &.cmd-badge-livree     { background: #dcfce7; color: #15803d; }
+  &.cmd-badge-annulee    { background: #fee2e2; color: #dc2626; }
 }
 
 
 // Trajet
-.trajet {
+.cmd-trip {
   display: flex;
   align-items: center;
-  gap: 0.5rem;
-  padding: 0.8rem;
-  background: var(--color-bg);
-  border-radius: var(--radius);
-  margin-bottom: 1rem;
-  font-size: 0.95rem;
+  gap: var(--space-sm);
+  padding: var(--space-md);
+  background: var(--color-bg-soft);
+  border-radius: var(--radius-xl);
+  flex-wrap: wrap;
 
-  .arrow {
+  .trip-city {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-xs);
+    font-size: var(--text-lg);
+
+    strong { font-weight: var(--font-semibold); }
+  }
+
+  .trip-arrow {
     color: var(--color-primary);
-    font-weight: bold;
-    font-size: 1.2rem;
+    font-weight: var(--font-bold);
+    font-size: var(--text-lg);
   }
 }
 
 
-// Détails
-.details {
-  margin-bottom: 1.25rem;
-
-  p {
-    margin: 0.4rem 0;
-    font-size: 0.9rem;
-  }
-}
-
-
-// Actions
-.actions {
+// Infos
+.cmd-info {
   display: flex;
-  gap: 0.6rem;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
 
-  .btn {
+.info-line {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  font-size: var(--text-sm);
+
+  .info-ico {
+    width: 1.25rem;
+    color: var(--color-text-light);
+    flex-shrink: 0;
+  }
+
+  .info-label {
+    color: var(--color-text-light);
+    min-width: 5.5rem;
+  }
+
+  .info-value {
+    color: var(--color-text);
+    font-weight: var(--font-medium);
     flex: 1;
-    padding: 0.7rem;
-    font-size: 0.95rem;
-    border: none;
-    border-radius: var(--radius);
-    cursor: pointer;
-    color: white;
-    transition: background 0.2s;
+  }
+}
 
-    &:disabled {
-      opacity: 0.6;
-      cursor: not-allowed;
+
+// Action button
+.cmd-action {
+  width: 100%;
+  padding: var(--space-sm) var(--space-md);
+  font-family: inherit;
+  font-size: var(--text-sm);
+  font-weight: var(--font-semibold);
+  border: 1.5px solid transparent;
+  border-radius: var(--radius-xl);
+  cursor: pointer;
+  transition: all var(--transition-base);
+
+  &:disabled { opacity: 0.6; cursor: not-allowed; }
+
+  // Primary (Je pars) — bleu
+  &.cmd-action-primary {
+    background: #2563eb;
+    color: white;
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2);
+
+    &:hover:not(:disabled) {
+      background: #1d4ed8;
+      transform: translateY(-1px);
+      box-shadow: 0 6px 16px rgba(37, 99, 235, 0.3);
     }
   }
 
-  .btn-primary {
+  // Success (Livrée) — vert
+  &.cmd-action-success {
     background: var(--color-primary);
-    &:hover:not(:disabled) { background: var(--color-primary-dark); }
-  }
+    color: white;
+    box-shadow: 0 4px 12px rgba(21, 128, 61, 0.2);
 
-  .btn-success {
-    background: var(--color-success);
-    &:hover:not(:disabled) { background: #059669; }
+    &:hover:not(:disabled) {
+      background: var(--color-primary-dark);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 16px rgba(21, 128, 61, 0.3);
+    }
   }
 }

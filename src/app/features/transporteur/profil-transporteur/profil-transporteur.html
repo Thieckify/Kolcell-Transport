@@ -1,62 +1,68 @@
-<div class="container auth-container-large">
+<div class="form-page">
 
-  <header class="page-header">
-    <h1>⚙️ Mon profil société</h1>
-    <p>Modifiez les informations de votre fiche</p>
+  <a [routerLink]="['/transporteur']" class="back-link">← Retour au dashboard</a>
+
+  <header class="form-head">
+    <h1>⚙️ Profil société</h1>
+    <p>Gérez les informations de votre société partenaire.</p>
   </header>
 
-  <a [routerLink]="['/transporteur']" class="btn-back">
-    ← Retour au dashboard
-  </a>
 
-
-  <!-- Chargement -->
   @if (chargement()) {
     <div class="loading">⏳ Chargement de votre profil...</div>
   }
 
-  <!-- Aucune fiche trouvée -->
   @else if (!maFiche()) {
     <div class="empty-state">
-      <p>❌ Aucune fiche société trouvée.</p>
-      <small>Contactez l'administrateur.</small>
+      <div class="empty-icon">❌</div>
+      <h3>Aucune fiche société trouvée</h3>
+      <p>Contactez un administrateur.</p>
     </div>
   }
 
-  <!-- Formulaire -->
   @else {
-    <!-- Messages -->
+
     @if (messageSucces()) {
-      <div class="alert alert-success">{{ messageSucces() }}</div>
+      <div class="form-alert form-alert-success">
+        <span>✅</span><p>{{ messageSucces() }}</p>
+      </div>
     }
     @if (messageErreur()) {
-      <div class="alert alert-danger">{{ messageErreur() }}</div>
+      <div class="form-alert form-alert-error">
+        <span>❌</span><p>{{ messageErreur() }}</p>
+      </div>
     }
 
-    <form [formGroup]="profilForm" (ngSubmit)="onSubmit()" class="card auth-card">
-            <!-- Info non modifiable : nom de la société -->
+
+    <form [formGroup]="profilForm" (ngSubmit)="onSubmit()" class="form-card">
+
+      <!-- Nom non modifiable -->
       <div class="info-box">
-        <span class="info-label">🏢 Société :</span>
-        <strong>{{ maFiche()!.nom }}</strong>
-        <small>(non modifiable)</small>
+        <span class="info-box-icon">🏢</span>
+        <div class="info-box-text">
+          <p class="info-box-label">Nom de la société</p>
+          <p class="info-box-value">{{ maFiche()!.nom }}</p>
+        </div>
+        <span class="info-box-badge">Non modifiable</span>
       </div>
 
 
       <!-- Switch disponibilité -->
-      <div class="form-group switch-group">
+      <div class="switch-row">
         <label class="switch">
           <input type="checkbox" formControlName="disponible" />
           <span class="slider"></span>
         </label>
-        <div>
+        <div class="switch-text">
           <strong>Disponible aux nouvelles commandes</strong>
           <small>Désactivez si vous êtes en pause</small>
         </div>
       </div>
 
 
-      <!-- Description -->
-      <div class="form-group">
+      <h2 class="form-section-title">📝 Informations</h2>
+
+      <div class="field">
         <label for="description">Description *</label>
         <textarea
           id="description"
@@ -65,63 +71,40 @@
           placeholder="Présentez votre société, vos services..."
         ></textarea>
         @if (f.description.touched && f.description.invalid) {
-          <small class="error">
+          <small class="field-error">
             @if (f.description.errors?.['required']) { Description obligatoire. }
             @if (f.description.errors?.['minlength']) { Au moins 20 caractères. }
           </small>
         }
       </div>
 
-
-      <!-- Téléphone + Prix (2 colonnes) -->
-      <div class="form-row">
-        <div class="form-group">
+      <div class="field-row">
+        <div class="field">
           <label for="telephone">Téléphone *</label>
-          <input
-            id="telephone"
-            type="tel"
-            formControlName="telephone"
-            placeholder="+221 77 123 45 67"
-          />
+          <input id="telephone" type="tel" formControlName="telephone" placeholder="+221 77 ..." />
           @if (f.telephone.touched && f.telephone.invalid) {
-            <small class="error">
-              @if (f.telephone.errors?.['required']) { Téléphone obligatoire. }
-              @if (f.telephone.errors?.['pattern']) { Format invalide. }
-            </small>
+            <small class="field-error">Format invalide.</small>
           }
         </div>
 
-        <div class="form-group">
-          <label for="prixDepart">Prix de départ (FCFA) *</label>
-          <input
-            id="prixDepart"
-            type="number"
-            formControlName="prixDepart"
-            min="1000"
-            step="500"
-          />
+        <div class="field">
+          <label for="prixDepart">Prix départ (FCFA) *</label>
+          <input id="prixDepart" type="number" formControlName="prixDepart" min="1000" step="500" />
           @if (f.prixDepart.touched && f.prixDepart.invalid) {
-            <small class="error">Le prix doit être ≥ 1000 FCFA.</small>
+            <small class="field-error">Le prix doit être ≥ 1000 FCFA.</small>
           }
         </div>
       </div>
 
-
-      <!-- URL image -->
-      <div class="form-group">
+      <div class="field">
         <label for="imageUrl">URL du logo <small>(optionnel)</small></label>
-        <input
-          id="imageUrl"
-          type="url"
-          formControlName="imageUrl"
-          placeholder="https://..."
-        />
-        <small class="info-helper">💡 Si vide, un logo sera généré automatiquement.</small>
+        <input id="imageUrl" type="url" formControlName="imageUrl" placeholder="https://..." />
+        <small class="field-helper">💡 Si vide, un logo sera généré automatiquement.</small>
       </div>
 
 
-      <!-- Destinations (checkboxes) -->
-      <h2 class="section-title">📍 Destinations desservies *</h2>
+      <!-- Destinations -->
+      <h2 class="form-section-title">📍 Destinations desservies *</h2>
       <p class="section-help">Cochez les villes que vous desservez :</p>
 
       <div class="checkboxes-grid">
@@ -138,15 +121,19 @@
       </div>
 
 
-      <!-- Bouton submit -->
+      <!-- CTA -->
       <button
         type="submit"
-        class="btn btn-primary btn-submit"
+        class="form-cta"
         [disabled]="profilForm.invalid || enregistrement()"
       >
-        @if (enregistrement()) { Enregistrement... }
-        @else { 💾 Enregistrer les modifications }
+        @if (enregistrement()) {
+          <span class="form-spinner"></span> Enregistrement...
+        } @else {
+          💾 Enregistrer les modifications
+        }
       </button>
+
     </form>
   }
 

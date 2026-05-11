@@ -1,0 +1,84 @@
+<!-- Overlay = fond semi-transparent qui couvre toute la page -->
+<div class="modal-overlay" (click)="annuler()">
+
+  <!-- Le modal lui-même : on stoppe la propagation du clic
+       pour que cliquer DANS le modal ne le ferme pas -->
+  <div class="modal-content" (click)="$event.stopPropagation()">
+
+    <header class="modal-header">
+      <h2>⭐ Noter votre commande</h2>
+      <button class="btn-close" (click)="annuler()">✕</button>
+    </header>
+
+    <p class="modal-info">
+      Commande <strong>#{{ commande.id }}</strong> avec
+      <strong>{{ commande.transporteurNom }}</strong>
+    </p>
+
+
+    <form [formGroup]="form" (ngSubmit)="onSubmit()" class="modal-form">
+
+      <!-- Étoiles cliquables -->
+      <div class="form-group">
+        <label>Votre note *</label>
+        <div class="etoiles-selector">
+          @for (n of [1, 2, 3, 4, 5]; track n) {
+            <span
+              [class]="classeEtoile(n)"
+              (click)="selectionnerEtoile(n)"
+              (mouseenter)="etoileSurvolee.set(n)"
+              (mouseleave)="etoileSurvolee.set(0)"
+            >★</span>
+          }
+        </div>
+        <small class="info-helper">
+          @if (form.value.etoiles) {
+            Vous donnez <strong>{{ form.value.etoiles }}/5</strong>
+          } @else {
+            Cliquez pour donner une note
+          }
+        </small>
+      </div>
+
+
+      <!-- Commentaire (optionnel) -->
+      <div class="form-group">
+        <label for="commentaire">Commentaire <small>(optionnel)</small></label>
+        <textarea
+          id="commentaire"
+          formControlName="commentaire"
+          rows="3"
+          placeholder="Décrivez votre expérience..."
+          maxlength="500"
+        ></textarea>
+      </div>
+
+
+      <!-- Message d'erreur -->
+      @if (messageErreur()) {
+        <div class="alert alert-danger">{{ messageErreur() }}</div>
+      }
+
+
+      <!-- Boutons -->
+      <div class="modal-actions">
+        <button
+          type="button"
+          (click)="annuler()"
+          class="btn btn-secondary"
+        >
+          Annuler
+        </button>
+        <button
+          type="submit"
+          [disabled]="envoiEnCours() || (form.value.etoiles ?? 0) < 1"
+          class="btn btn-primary"
+        >
+          @if (envoiEnCours()) { Envoi... }
+          @else { ⭐ Envoyer ma note }
+        </button>
+      </div>
+
+    </form>
+  </div>
+</div>

@@ -1,85 +1,113 @@
-<div class="container">
+<div class="detail-page">
 
-  <a [routerLink]="['/transporteurs']" class="btn-back">
-    ← Retour à la liste
-  </a>
+  <a [routerLink]="['/transporteurs']" class="back-link">← Retour aux transporteurs</a>
 
-  <!-- 3 états : chargement, erreur, succès -->
+
   @if (chargement()) {
-    <div class="loading">
-      <p>⏳ Chargement du transporteur...</p>
-    </div>
+    <div class="loading">⏳ Chargement du transporteur...</div>
   }
 
   @else if (erreur() || !transporteur()) {
-    <div class="not-found">
-      <h1>😕 Transporteur introuvable</h1>
-      <p>{{ erreur() ?? "Le transporteur que vous cherchez n'existe pas." }}</p>
-      <a [routerLink]="['/transporteurs']" class="btn btn-primary">
-        Retour à la liste
-      </a>
+    <div class="empty-state">
+      <div class="empty-icon">😕</div>
+      <h3>Transporteur introuvable</h3>
+      <p>{{ erreur() ?? "Ce transporteur n'existe pas ou a été supprimé." }}</p>
+      <a [routerLink]="['/transporteurs']" class="btn-primary-pill">Retour à la liste</a>
     </div>
   }
 
-  @else {
-    <!-- ! = on dit à TypeScript "transporteur() n'est pas null ici" -->
-    <article class="detail-card">
 
+  @else {
+
+    <!-- ============ HERO ============ -->
+    <div class="detail-hero">
       <img
         [src]="transporteur()!.imageUrl"
         [alt]="transporteur()!.nom"
-        class="detail-image"
+        class="hero-image"
       />
+      <span
+        class="hero-badge"
+        [class.hero-badge-dispo]="transporteur()!.disponible"
+        [class.hero-badge-occupe]="!transporteur()!.disponible"
+      >
+        <span class="hero-badge-dot"></span>
+        {{ transporteur()!.disponible ? 'Disponible' : 'Indisponible' }}
+      </span>
+    </div>
 
-      <div class="detail-body">
 
-        <div class="detail-header">
-          <h1>{{ transporteur()!.nom }}</h1>
-          <span
-            class="badge"
-            [class.badge-success]="transporteur()!.disponible"
-            [class.badge-danger]="!transporteur()!.disponible"
+    <!-- ============ CONTENU ============ -->
+    <div class="detail-grid">
+
+      <!-- Colonne principale -->
+      <div class="detail-main">
+        <div class="detail-card">
+
+          <header class="detail-head">
+            <div>
+              <h1>{{ transporteur()!.nom }}</h1>
+              <p class="detail-rating">⭐ <strong>{{ transporteur()!.noteEtoiles }}</strong>/5</p>
+            </div>
+          </header>
+
+          <p class="detail-description">{{ transporteur()!.description }}</p>
+
+          <!-- Destinations -->
+          <section class="detail-section">
+            <h2>📍 Destinations desservies</h2>
+            <div class="dest-tags">
+              @for (dest of transporteur()!.destinations; track dest) {
+                <span class="dest-tag">{{ dest }}</span>
+              }
+            </div>
+          </section>
+
+        </div>
+      </div>
+
+
+      <!-- Sidebar -->
+      <aside class="detail-side">
+
+        <!-- Card prix + CTA -->
+        <div class="side-card side-card-cta">
+          <p class="side-label">Tarif de départ</p>
+          <p class="side-price">{{ transporteur()!.prixDepart | number }} <small>FCFA</small></p>
+
+          <a
+            [routerLink]="['/commandes/new']"
+            [queryParams]="{ transporteurId: transporteur()!.id }"
+            class="side-cta"
+            [class.disabled]="!transporteur()!.disponible"
           >
-            {{ transporteur()!.disponible ? 'Disponible' : 'Indisponible' }}
-          </span>
+            📦 Commander avec ce transporteur
+          </a>
+
+          @if (!transporteur()!.disponible) {
+            <p class="side-warning">⚠️ Ce transporteur est actuellement indisponible.</p>
+          }
         </div>
 
-        <p class="note">⭐ {{ transporteur()!.noteEtoiles }}/5</p>
 
-        <p class="description">{{ transporteur()!.description }}</p>
+        <!-- Card contact -->
+        <div class="side-card">
+          <p class="side-label">📞 Contact</p>
+          <a [href]="'tel:' + transporteur()!.telephone" class="side-phone">
+            {{ transporteur()!.telephone }}
+          </a>
+        </div>
 
-        <section class="info-section">
-          <h2>📍 Destinations desservies</h2>
-          <div class="destinations">
-            @for (dest of transporteur()!.destinations; track dest) {
-              <span class="tag">{{ dest }}</span>
-            }
-          </div>
-        </section>
+        <!-- Card confiance -->
+        <div class="side-trust">
+          <span class="side-trust-icon">🛡️</span>
+          <p>Transporteur vérifié par notre équipe.</p>
+        </div>
 
-        <section class="info-section">
-          <h2>📞 Contact</h2>
-          <p>{{ transporteur()!.telephone }}</p>
-        </section>
+      </aside>
 
-        <section class="info-section">
-          <h2>💰 Tarif</h2>
-          <p class="prix-grand">À partir de {{ transporteur()!.prixDepart | number }} FCFA</p>
-        </section>
+    </div>
 
-        <!-- queryParams = on passe ?transporteurId=X dans l'URL
-             pour pré-remplir le formulaire de commande -->
-        <a
-          [routerLink]="['/commandes/new']"
-          [queryParams]="{ transporteurId: transporteur()!.id }"
-          class="btn btn-primary btn-large"
-          [class.disabled]="!transporteur()!.disponible"
-        >
-          📦 Commander avec ce transporteur
-        </a>
-
-      </div>
-    </article>
   }
 
 </div>

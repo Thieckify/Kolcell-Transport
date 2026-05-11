@@ -1,0 +1,76 @@
+<div class="admin-page">
+
+  <header class="admin-head">
+    <a [routerLink]="['/admin']" class="back-link">← Retour au dashboard</a>
+    <div class="admin-head-text">
+      <h1>📜 Journal d'audit</h1>
+      <p>Historique des actions sensibles effectuées par les administrateurs.</p>
+    </div>
+  </header>
+
+
+  <!-- Bandeau info immuable -->
+  <div class="info-banner">
+    <div class="info-icon">🔒</div>
+    <div class="info-text">
+      <strong>Journal immuable</strong>
+      <p>
+        Ce journal est consultable mais ne peut être ni modifié ni supprimé.
+        Il garantit la traçabilité conforme RGPD.
+      </p>
+    </div>
+  </div>
+
+
+  @if (chargement()) {
+    <div class="loading">⏳ Chargement du journal...</div>
+  }
+
+  @else if (entries().length === 0) {
+    <div class="empty-state">
+      <div class="empty-icon">📭</div>
+      <h3>Aucune entrée</h3>
+      <p>Les consultations de contenu et bannissements apparaîtront ici.</p>
+    </div>
+  }
+
+  @else {
+
+    <p class="results-count">
+      <strong>{{ entries().length }}</strong> entrée(s) — les plus récentes en premier
+    </p>
+
+    <div class="table-wrap">
+      <table class="audit-table">
+        <thead>
+          <tr>
+            <th>Date / Heure</th>
+            <th>Admin</th>
+            <th>Action</th>
+            <th>Cible</th>
+            <th>Raison</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (entry of entries(); track entry.id) {
+            <tr>
+              <td class="cell-date">
+                <strong>{{ entry.created_at | date:'dd MMM yy' }}</strong>
+                <small>{{ entry.created_at | date:'HH:mm:ss' }}</small>
+              </td>
+              <td><code class="uuid">{{ entry.admin_id.slice(0, 8) }}…</code></td>
+              <td>{{ libelleAction(entry.action) }}</td>
+              <td>
+                <span class="cible-pill">{{ entry.cible_type }}</span>
+                <code class="cible-id">#{{ entry.cible_id }}</code>
+              </td>
+              <td class="cell-raison">{{ entry.raison }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+
+  }
+
+</div>

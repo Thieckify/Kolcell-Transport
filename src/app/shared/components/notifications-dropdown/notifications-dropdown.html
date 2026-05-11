@@ -1,0 +1,53 @@
+<!-- Overlay invisible : clic en dehors → ferme le dropdown -->
+<div class="dropdown-overlay" (click)="fermer.emit()"></div>
+
+
+<!-- Le dropdown lui-même -->
+<div class="dropdown" (click)="$event.stopPropagation()">
+
+  <!-- Header -->
+  <header class="dropdown-header">
+    <strong>🔔 Notifications</strong>
+    @if (notificationService.mesNotifications().length > 0) {
+      <button class="btn-mark-all" (click)="toutMarquerLu()">
+        Tout marquer comme lu
+      </button>
+    }
+  </header>
+
+
+  <!-- Liste vide -->
+  @if (notificationService.mesNotifications().length === 0) {
+    <div class="dropdown-empty">
+      <p>📭 Aucune notification</p>
+      <small>Vous serez averti des nouvelles activités ici.</small>
+    </div>
+  }
+
+
+  <!-- Liste des notifications -->
+  @else {
+    <ul class="notif-list">
+      @for (notif of notificationService.mesNotifications(); track notif.id) {
+
+        <li
+          class="notif-item"
+          [class.non-lue]="!notif.lue"
+          (click)="ouvrir(notif)"
+        >
+          <div class="notif-icon">{{ icone(notif.type) }}</div>
+          <div class="notif-content">
+            <strong>{{ notif.titre }}</strong>
+            <p>{{ notif.message }}</p>
+            <small>{{ tempsRelatif(notif.createdAt) }}</small>
+          </div>
+          @if (!notif.lue) {
+            <span class="dot-non-lue"></span>
+          }
+        </li>
+
+      }
+    </ul>
+  }
+
+</div>

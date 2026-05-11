@@ -1,0 +1,135 @@
+<div class="admin-page">
+
+  <!-- ============ HEADER ============ -->
+  <header class="admin-head">
+    <a [routerLink]="['/admin']" class="back-link">← Retour au dashboard</a>
+    <div class="admin-head-text">
+      <h1>👥 Utilisateurs</h1>
+      <p>Modérez les comptes utilisateurs de la plateforme.</p>
+    </div>
+  </header>
+
+
+  <!-- ============ PILLS FILTRES ============ -->
+  <div class="pills">
+    <button class="pill" [class.pill-active]="filtre() === 'tous'" (click)="filtre.set('tous')">
+      Tous <span class="pill-count">{{ compter('tous') }}</span>
+    </button>
+    <button class="pill" [class.pill-active]="filtre() === 'client'" (click)="filtre.set('client')">
+      Clients <span class="pill-count">{{ compter('client') }}</span>
+    </button>
+    <button class="pill" [class.pill-active]="filtre() === 'transporteur'" (click)="filtre.set('transporteur')">
+      Transporteurs <span class="pill-count">{{ compter('transporteur') }}</span>
+    </button>
+    <button class="pill" [class.pill-active]="filtre() === 'admin'" (click)="filtre.set('admin')">
+      Admins <span class="pill-count">{{ compter('admin') }}</span>
+    </button>
+    <button class="pill" [class.pill-active]="filtre() === 'bannis'" (click)="filtre.set('bannis')">
+      Bannis <span class="pill-count">{{ compter('bannis') }}</span>
+    </button>
+  </div>
+
+
+  <!-- ============ ÉTATS ============ -->
+  @if (chargement()) {
+    <div class="loading">⏳ Chargement des utilisateurs...</div>
+  }
+
+  @else if (usersFiltres().length === 0) {
+    <div class="empty-state">
+      <div class="empty-icon">📭</div>
+      <h3>Aucun utilisateur</h3>
+      <p>Aucun utilisateur dans cette catégorie.</p>
+    </div>
+  }
+
+  @else {
+
+    <!-- ============ TABLEAU ============ -->
+    <div class="table-wrap">
+      <table class="users-table">
+        <thead>
+          <tr>
+            <th>Nom</th>
+            <th>Téléphone</th>
+            <th>Rôle</th>
+            <th>Statut</th>
+            <th>Inscrit</th>
+            <th class="th-actions">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (user of usersFiltres(); track user.id) {
+            <tr [class.row-banni]="user.banni">
+              <!-- Nom + avatar -->
+              <td>
+                <div class="user-cell">
+                  <div class="avatar" [class.avatar-banni]="user.banni">
+                    {{ user.nom.charAt(0).toUpperCase() }}
+                  </div>
+                  <div class="user-info">
+                    <p class="user-name">{{ user.nom }}</p>
+                    <p class="user-email">ID: {{ user.id.slice(0, 8) }}…</p>
+                  </div>
+                </div>
+              </td>
+
+              <!-- Téléphone -->
+              <td class="cell-soft">{{ user.telephone || '—' }}</td>
+
+              <!-- Rôle -->
+              <td>
+                <span class="role-badge" [class]="'role-' + user.role">
+                  @if (user.role === 'client') { Client }
+                  @else if (user.role === 'transporteur') { Transporteur }
+                  @else if (user.role === 'admin') { Admin }
+                </span>
+              </td>
+
+              <!-- Statut -->
+              <td>
+                @if (user.banni) {
+                  <span class="status-badge status-banni" [title]="user.banni_raison ?? ''">
+                    Banni
+                  </span>
+                } @else {
+                  <span class="status-badge status-actif">Actif</span>
+                }
+              </td>
+
+              <!-- Date inscription -->
+              <td class="cell-soft">{{ user.created_at | date:'shortDate' }}</td>
+
+              <!-- Actions -->
+              <td class="td-actions">
+                @if (user.role !== 'admin') {
+                  @if (user.banni) {
+                    <button
+                      (click)="debannir(user)"
+                      [disabled]="actionEnCours() === user.id"
+                      class="action-btn action-success"
+                    >
+                      ✓ Débannir
+                    </button>
+                  } @else {
+                    <button
+                      (click)="bannir(user)"
+                      [disabled]="actionEnCours() === user.id"
+                      class="action-btn action-danger"
+                    >
+                      🚫 Bannir
+                    </button>
+                  }
+                } @else {
+                  <span class="protected-badge">Admin protégé</span>
+                }
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+
+  }
+
+</div>

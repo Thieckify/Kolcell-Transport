@@ -1,0 +1,244 @@
+<!-- ============================================
+     HERO
+     ============================================ -->
+<section class="hero">
+  <div class="hero-bg"></div>
+
+  <div class="hero-grid">
+
+    <div class="hero-text">
+      <span class="hero-pill">
+        🇸🇳 Première plateforme de transporteurs sénégalais
+      </span>
+
+      <h1 class="hero-title">
+        Envoyez vos colis partout au Sénégal,
+        <span class="text-primary">simplement.</span>
+      </h1>
+
+      <p class="hero-subtitle">
+        Comparez les meilleurs transporteurs, créez vos commandes en quelques minutes
+        et suivez vos livraisons en temps réel.
+      </p>
+
+      <div class="hero-actions">
+        <a [routerLink]="['/login']" class="btn btn-primary btn-large">
+          Envoyer un colis
+        </a>
+        <a [routerLink]="['/register-transporteur']" class="btn btn-secondary btn-large">
+          Devenir transporteur
+        </a>
+      </div>
+
+      <div class="hero-stats">
+        <div>
+          <p class="stat-num">+1200</p>
+          <p class="stat-label">Livraisons</p>
+        </div>
+        <div>
+          <p class="stat-num">98%</p>
+          <p class="stat-label">Satisfaction</p>
+        </div>
+        <div>
+          <p class="stat-num">24/7</p>
+          <p class="stat-label">Support</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mockup card à droite -->
+    <div class="hero-mockup">
+      <div class="mockup-blur"></div>
+
+      <div class="mockup-card">
+        <div class="mockup-header">
+          <div>
+            <p class="mockup-label">Commande #KC2041</p>
+            <h3 class="mockup-title">Dakar → Saint-Louis</h3>
+          </div>
+          <span class="badge badge-success-soft">En route</span>
+        </div>
+
+        <!-- Mini-carte Leaflet illustrative (non-interactive) -->
+        <div id="hero-mini-map" class="mockup-map"></div>
+
+        <div class="mockup-row">
+          <div>
+            <p class="strong">Sahel Express</p>
+            <p class="muted">Transporteur partenaire</p>
+          </div>
+          <div class="text-right">
+            <p class="strong text-primary">4.8 ★</p>
+            <p class="muted">124 avis</p>
+          </div>
+        </div>
+
+        <div class="mockup-meta">
+          <span>Départ aujourd'hui</span>
+          <span>Livraison estimée : demain</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ============================================
+     COMMENT ÇA MARCHE
+     ============================================ -->
+<section class="section">
+  <div class="container-narrow">
+    <div class="section-head">
+      <p class="section-pretitle">Comment ça marche</p>
+      <h2 class="section-title">Envoyer un colis devient simple</h2>
+      <p class="section-subtitle">
+        Une expérience pensée pour tous, même depuis un smartphone.
+      </p>
+    </div>
+
+    <div class="steps-grid">
+
+      <div class="step-card">
+        <div class="step-num step-green">1</div>
+        <h3>Choisissez un transporteur</h3>
+        <p>Comparez les prix, destinations et évaluations des partenaires.</p>
+      </div>
+
+      <div class="step-card">
+        <div class="step-num step-yellow">2</div>
+        <h3>Créez votre commande</h3>
+        <p>Remplissez les informations du colis en quelques minutes.</p>
+      </div>
+
+      <div class="step-card">
+        <div class="step-num step-emerald">3</div>
+        <h3>Suivez la livraison</h3>
+        <p>Recevez des notifications en temps réel jusqu'à la livraison.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ============================================
+     PARTENAIRES
+     ============================================ -->
+<section class="section section-soft">
+  <div class="container-narrow">
+    <div class="section-row">
+      <div>
+        <p class="section-pretitle">Transporteurs partenaires</p>
+        <h2 class="section-title">Des transporteurs fiables</h2>
+      </div>
+      <a [routerLink]="['/transporteurs']" class="btn btn-secondary">
+        Voir tous les transporteurs
+      </a>
+    </div>
+
+    <div class="partners-grid">
+      @for (t of vitrine(); track t.id) {
+        <article class="partner-card">
+          <div class="partner-head">
+            <h3>{{ t.nom }}</h3>
+            <span
+              class="badge"
+              [class.badge-success-soft]="t.disponible"
+              [class.badge-warning-soft]="!t.disponible"
+            >
+              {{ t.disponible ? 'Disponible' : 'Occupé' }}
+            </span>
+          </div>
+
+          <p class="partner-dest">
+            {{ t.destinations.join(', ') }}
+          </p>
+
+          <div class="partner-foot">
+            <div>
+              <p class="strong">⭐ {{ t.noteEtoiles }}/5</p>
+              <p class="muted">À partir de {{ t.prixDepart | number }} FCFA</p>
+            </div>
+            <a [routerLink]="['/transporteurs', t.id]" class="btn btn-primary btn-sm">
+              Voir profil
+            </a>
+          </div>
+        </article>
+      }
+    </div>
+  </div>
+</section>
+
+
+<!-- ============================================
+     CTA TRANSPORTEUR
+     ============================================ -->
+<section class="section">
+  <div class="container-narrow">
+    <div class="cta-block">
+      <p class="cta-pretitle">Pour les transporteurs</p>
+      <h2 class="cta-title">Développez votre activité avec Kolcell</h2>
+      <p class="cta-subtitle">
+        Recevez de nouvelles commandes, gérez vos livraisons et suivez vos performances
+        depuis un dashboard moderne.
+      </p>
+      <a [routerLink]="['/register-transporteur']" class="btn btn-accent btn-large">
+        Rejoindre la plateforme
+      </a>
+    </div>
+  </div>
+</section>
+
+
+<!-- ============================================
+     FOOTER
+     ============================================ -->
+<footer class="footer">
+  <div class="container-narrow">
+    <div class="footer-grid">
+
+      <div class="footer-brand">
+        <div class="brand-line">
+          <div class="brand-logo">K</div>
+          <span class="brand-name">Kolcell Transport</span>
+        </div>
+        <p>La plateforme moderne pour envoyer vos colis partout au Sénégal.</p>
+      </div>
+
+      <div class="footer-cols">
+        <div>
+          <h4>Produit</h4>
+          <ul>
+            <li><a [routerLink]="['/transporteurs']">Transporteurs</a></li>
+            <li><a [routerLink]="['/login']">Connexion</a></li>
+            <li><a [routerLink]="['/register']">Inscription</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Entreprise</h4>
+          <ul>
+            <li>À propos</li>
+            <li>Contact</li>
+            <li>Partenaires</li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Légal</h4>
+          <ul>
+            <li>Confidentialité</li>
+            <li>Conditions</li>
+            <li>RGPD</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      © 2026 Kolcell Transport. Tous droits réservés.
+    </div>
+  </div>
+</footer>

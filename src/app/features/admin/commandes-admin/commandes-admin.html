@@ -1,0 +1,101 @@
+<div class="admin-page">
+
+  <!-- ============ HEADER ============ -->
+  <header class="admin-head">
+    <a [routerLink]="['/admin']" class="back-link">← Retour au dashboard</a>
+    <div class="admin-head-text">
+      <h1>📦 Commandes</h1>
+      <p>Consultez et gérez toutes les commandes passées sur la plateforme.</p>
+    </div>
+  </header>
+
+
+  <!-- ============ BANDEAU RGPD ============ -->
+  <div class="rgpd-banner">
+    <div class="rgpd-icon">🔒</div>
+    <div class="rgpd-text">
+      <strong>Accès sensible — RGPD</strong>
+      <p>
+        Les informations personnelles des commandes sont masquées conformément aux règles RGPD.
+        Toute consultation est journalisée dans l'audit log.
+      </p>
+    </div>
+  </div>
+
+
+  @if (chargement()) {
+    <div class="loading">⏳ Chargement des commandes...</div>
+  }
+
+  @else if (commandes().length === 0) {
+    <div class="empty-state">
+      <div class="empty-icon">📭</div>
+      <h3>Aucune commande</h3>
+      <p>Aucune commande sur la plateforme pour le moment.</p>
+    </div>
+  }
+
+  @else {
+
+    <!-- ============ TABLEAU COMMANDES ============ -->
+    <div class="table-wrap">
+      <table class="cmd-table">
+        <thead>
+          <tr>
+            <th>ID Commande</th>
+            <th>Client</th>
+            <th>Transporteur</th>
+            <th>Trajet</th>
+            <th>Statut</th>
+            <th>Date</th>
+            <th>Contenu</th>
+            <th class="th-actions">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (cmd of commandes(); track cmd.id) {
+            <tr>
+              <td><strong class="cmd-id">#CMD-{{ cmd.id }}</strong></td>
+              <td>{{ cmd.nomClient }}</td>
+              <td>{{ cmd.transporteurNom }}</td>
+              <td class="cell-trip">
+                {{ cmd.villeDepart }} → {{ cmd.villeArrivee }}
+              </td>
+              <td>
+                <span class="statut-badge" [class]="'statut-' + cmd.statut">
+                  {{ libelleStatut(cmd.statut) }}
+                </span>
+              </td>
+              <td class="cell-soft">{{ cmd.dateRdv | date:'dd/MM/yyyy' }}</td>
+
+              <!-- Cellule contenu RGPD -->
+              <td class="cell-content">
+                @if (estVisible(cmd.id)) {
+                  <div class="content-revealed">
+                    <p><strong>📦</strong> {{ cmd.description }}</p>
+                    <p><strong>📞</strong> {{ cmd.telephone }}</p>
+                  </div>
+                } @else {
+                  <button
+                    (click)="afficherContenu(cmd)"
+                    class="btn-reveal"
+                    title="Cliquer pour afficher (sera journalisé)"
+                  >
+                    🔒 Afficher
+                  </button>
+                }
+              </td>
+
+              <!-- Actions -->
+              <td class="td-actions">
+                <button class="btn-view" title="Voir détails">👁️</button>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+
+  }
+
+</div>

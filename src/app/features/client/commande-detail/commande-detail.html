@@ -1,0 +1,83 @@
+<div class="detail-page">
+
+  <a [routerLink]="['/mes-commandes']" class="back-link">← Retour à mes commandes</a>
+
+
+  @if (chargement()) {
+    <div class="loading">⏳ Chargement de la commande...</div>
+  }
+
+  @else if (erreur()) {
+    <div class="empty-state">
+      <div class="empty-icon">❌</div>
+      <h3>Commande introuvable</h3>
+      <p>{{ erreur() }}</p>
+    </div>
+  }
+
+  @else if (commande()) {
+
+    <header class="detail-head">
+      <div>
+        <span class="cmd-id-pill">#KC{{ commande()!.id }}</span>
+        <h1>{{ commande()!.villeDepart }} → {{ commande()!.villeArrivee }}</h1>
+        <p>Suivi en temps réel de votre livraison.</p>
+      </div>
+      <span class="status-badge" [class]="'status-' + commande()!.statut">
+        {{ commande()!.statut }}
+      </span>
+    </header>
+
+
+    <div class="detail-grid">
+
+      <!-- Carte -->
+      <div class="map-wrap">
+        <div class="map-head">
+          <h2>🗺️ Trajet</h2>
+          <small>Visualisation OpenStreetMap</small>
+        </div>
+        <div id="map" class="map-container"></div>
+        <div class="map-footer">
+          <span class="map-pin">📍 {{ commande()!.villeDepart }}</span>
+          <span class="map-arrow">→</span>
+          <span class="map-pin">🏁 {{ commande()!.villeArrivee }}</span>
+        </div>
+      </div>
+
+
+      <!-- Infos -->
+      <aside class="detail-side">
+
+        <div class="side-card">
+          <h2>📋 Informations</h2>
+
+          <div class="info-line">
+            <span class="info-label">Transporteur</span>
+            <strong>{{ commande()!.transporteurNom }}</strong>
+          </div>
+          <div class="info-line">
+            <span class="info-label">Date de RDV</span>
+            <strong>{{ commande()!.dateRdv | date:'dd MMM yyyy' }}</strong>
+          </div>
+          <div class="info-line">
+            <span class="info-label">Poids du colis</span>
+            <strong>{{ commande()!.poids }} kg</strong>
+          </div>
+          <div class="info-line info-line-desc">
+            <span class="info-label">Description</span>
+            <p>{{ commande()!.description }}</p>
+          </div>
+          <div class="info-line">
+            <span class="info-label">Créée le</span>
+            <strong>{{ commande()!.dateCreation | date:'dd/MM/yy HH:mm' }}</strong>
+          </div>
+        </div>
+
+      </aside>
+
+    </div>
+
+  }
+
+</div>

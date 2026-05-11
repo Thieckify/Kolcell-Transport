@@ -1,0 +1,200 @@
+// ============================================
+// PROFIL CLIENT — Style form moderne
+// ============================================
+
+.form-page {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: var(--space-xl) var(--space-md);
+
+  @media (min-width: 768px) { padding: var(--space-2xl) var(--space-lg); }
+}
+
+.back-link {
+  display: inline-block;
+  margin-bottom: var(--space-md);
+  color: var(--color-text-light);
+  font-size: var(--text-sm);
+  font-weight: var(--font-medium);
+  text-decoration: none;
+
+  &:hover { color: var(--color-primary); text-decoration: none; }
+}
+
+.form-head {
+  margin-bottom: var(--space-xl);
+
+  h1 {
+    font-size: var(--text-3xl);
+    font-weight: var(--font-bold);
+    letter-spacing: -0.02em;
+    margin: 0 0 var(--space-xs) 0;
+  }
+  p { color: var(--color-text-light); margin: 0; }
+}
+
+
+.form-alert {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-sm);
+  padding: var(--space-md);
+  border-radius: var(--radius-lg);
+  margin-bottom: var(--space-md);
+  border: 1px solid;
+  font-size: var(--text-sm);
+
+  span { font-size: var(--text-lg); flex-shrink: 0; }
+  p { margin: 0; line-height: 1.5; }
+
+  &.form-alert-success { background: var(--color-success-light); border-color: #bbf7d0; color: #065f46; }
+  &.form-alert-error   { background: var(--color-danger-light); border-color: #fecaca; color: #991b1b; }
+}
+
+
+.form-card {
+  background: white;
+  border: 1px solid var(--color-border-light);
+  border-radius: 28px;
+  padding: var(--space-xl);
+  box-shadow: var(--shadow-xs);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+
+  @media (min-width: 768px) { padding: var(--space-2xl); }
+}
+
+
+.info-box {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  padding: var(--space-md);
+  background: var(--color-bg-soft);
+  border-radius: var(--radius-xl);
+
+  .info-box-icon {
+    width: 2.5rem;
+    height: 2.5rem;
+    background: white;
+    border-radius: var(--radius-lg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    flex-shrink: 0;
+  }
+
+  .info-box-text {
+    flex: 1;
+    min-width: 0;
+
+    .info-box-label {
+      font-size: var(--text-xs);
+      color: var(--color-text-light);
+      margin: 0;
+    }
+
+    .info-box-value {
+      font-size: var(--text-sm);
+      font-weight: var(--font-semibold);
+      color: var(--color-text);
+      margin: 0;
+      word-break: break-all;
+    }
+  }
+
+  .info-box-badge {
+    padding: 0.2rem 0.5rem;
+    background: white;
+    color: var(--color-text-light);
+    font-size: var(--text-xs);
+    border-radius: var(--radius-md);
+    border: 1px solid var(--color-border-light);
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+}
+
+
+.field {
+  display: flex;
+  flex-direction: column;
+
+  label {
+    font-size: var(--text-sm);
+    font-weight: var(--font-semibold);
+    color: var(--color-text);
+    margin-bottom: var(--space-sm);
+
+    small { color: var(--color-text-light); font-weight: var(--font-normal); }
+  }
+
+  input {
+    height: 3rem;
+    padding: 0 var(--space-md);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-xl);
+    background: var(--color-bg-soft);
+    font-family: inherit;
+    font-size: var(--text-base);
+    transition: all var(--transition-base);
+
+    &:focus {
+      outline: none;
+      background: white;
+      border-color: var(--color-primary);
+      box-shadow: 0 0 0 4px var(--color-primary-light);
+    }
+
+    &.ng-invalid.ng-touched { border-color: var(--color-danger); }
+  }
+}
+
+
+.field-error {
+  display: block;
+  color: var(--color-danger);
+  font-size: var(--text-xs);
+  margin-top: var(--space-xs);
+}
+
+
+.form-cta {
+  margin-top: var(--space-md);
+  width: 100%;
+  height: 3.5rem;
+  background: var(--color-primary);
+  color: white;
+  border: none;
+  border-radius: var(--radius-xl);
+  font-family: inherit;
+  font-size: var(--text-base);
+  font-weight: var(--font-semibold);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+  box-shadow: 0 8px 16px rgba(21, 128, 61, 0.18);
+  transition: all var(--transition-base);
+
+  &:hover:not(:disabled) {
+    background: var(--color-primary-dark);
+    transform: scale(1.01);
+  }
+
+  &:disabled { opacity: 0.6; cursor: not-allowed; }
+}
+
+.form-spinner {
+  width: 1.2rem;
+  height: 1.2rem;
+  border: 2.5px solid rgba(255, 255, 255, 0.3);
+  border-top-color: white;
+  border-radius: 50%;
+  animation: spin 0.6s linear infinite;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }

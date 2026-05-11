@@ -1,0 +1,209 @@
+<div class="commandes-page">
+
+  <!-- ============ HEADER ============ -->
+  <header class="page-head">
+    <div class="page-head-text">
+      <h1>📋 Mes commandes</h1>
+      <p>Suivez vos colis et consultez l'historique de vos livraisons.</p>
+    </div>
+  </header>
+
+
+  <!-- ============ TABS ============ -->
+  <div class="tabs">
+    <button
+      class="tab"
+      [class.active]="ongletActif() === 'actives'"
+      (click)="ongletActif.set('actives')"
+    >
+      Actives <span class="tab-count">({{ commandesActives().length }})</span>
+    </button>
+    <button
+      class="tab"
+      [class.active]="ongletActif() === 'historique'"
+      (click)="ongletActif.set('historique')"
+    >
+      Historique <span class="tab-count">({{ historique().length }})</span>
+    </button>
+  </div>
+
+
+  <!-- ============ CHARGEMENT ============ -->
+  @if (chargement()) {
+    <div class="loading">⏳ Chargement de vos commandes...</div>
+  }
+
+
+  <!-- ============ ONGLET ACTIVES ============ -->
+  @else if (ongletActif() === 'actives') {
+    @if (commandesActives().length === 0) {
+      <div class="empty-state">
+        <div class="empty-icon">📭</div>
+        <h3>Aucune commande active</h3>
+        <p>Vous n'avez pas encore de commande en cours.</p>
+        <a [routerLink]="['/transporteurs']" class="btn-primary-pill">
+          Découvrir nos transporteurs
+        </a>
+      </div>
+    } @else {
+      <div class="commandes-grid">
+        @for (cmd of commandesActives(); track cmd.id) {
+
+          <article class="cmd-card">
+
+            <!-- Header : ID + badge -->
+            <header class="cmd-card-head">
+              <span class="cmd-id">#KC{{ cmd.id }}</span>
+              <span class="cmd-badge" [class]="'cmd-badge-' + cmd.statut">
+                @if (cmd.statut === 'en_attente') { ⏳ En attente }
+                @else if (cmd.statut === 'acceptee') { 👍 Acceptée }
+                @else if (cmd.statut === 'en_route') { 🚚 En route }
+              </span>
+            </header>
+
+            <!-- Trajet principal -->
+            <div class="cmd-trip">
+              <span class="trip-city">
+                <span class="trip-pin">📍</span>
+                <strong>{{ cmd.villeDepart }}</strong>
+              </span>
+              <span class="trip-arrow">→</span>
+              <span class="trip-city">
+                <span class="trip-pin">🏁</span>
+                <strong>{{ cmd.villeArrivee }}</strong>
+              </span>
+            </div>
+
+            <!-- Infos secondaires -->
+            <div class="cmd-info">
+              <div class="info-line">
+                <span class="info-ico">🚚</span>
+                <span class="info-label">Transporteur</span>
+                <span class="info-value">{{ cmd.transporteurNom }}</span>
+              </div>
+              <div class="info-line">
+                <span class="info-ico">📦</span>
+                <span class="info-label">Colis</span>
+                <span class="info-value">{{ cmd.poids }} kg</span>
+              </div>
+              <div class="info-line">
+                <span class="info-ico">📅</span>
+                <span class="info-label">RDV</span>
+                <span class="info-value">{{ cmd.dateRdv | date:'dd MMM yyyy' }}</span>
+              </div>
+            </div>
+
+            <!-- Bouton conditionnel -->
+            @if (cmd.statut === 'en_attente') {
+              <button
+                (click)="annuler(cmd)"
+                [disabled]="actionEnCours() === cmd.id"
+                class="cmd-action cmd-action-danger"
+              >
+                @if (actionEnCours() === cmd.id) { Annulation... }
+                @else { ✕ Annuler la commande }
+              </button>
+            }
+
+            <!-- Lien tracking -->
+            <a [routerLink]="['/commandes', cmd.id]" class="cmd-link">
+              🗺️ Voir le trajet sur la carte
+              <span class="cmd-link-arrow">→</span>
+            </a>
+
+          </article>
+
+        }
+      </div>
+    }
+  }
+
+
+  <!-- ============ ONGLET HISTORIQUE ============ -->
+  @else {
+    @if (historique().length === 0) {
+      <div class="empty-state">
+        <div class="empty-icon">📭</div>
+        <h3>Aucune commande terminée</h3>
+        <p>Vos commandes livrées apparaîtront ici.</p>
+      </div>
+    } @else {
+      <div class="commandes-grid">
+        @for (cmd of historique(); track cmd.id) {
+
+          <article class="cmd-card">
+
+            <header class="cmd-card-head">
+              <span class="cmd-id">#KC{{ cmd.id }}</span>
+              <span class="cmd-badge" [class]="'cmd-badge-' + cmd.statut">
+                @if (cmd.statut === 'livree') { ✓ Livrée }
+                @else if (cmd.statut === 'annulee') { ✕ Annulée }
+              </span>
+            </header>
+
+            <div class="cmd-trip">
+              <span class="trip-city">
+                <span class="trip-pin">📍</span>
+                <strong>{{ cmd.villeDepart }}</strong>
+              </span>
+              <span class="trip-arrow">→</span>
+              <span class="trip-city">
+                <span class="trip-pin">🏁</span>
+                <strong>{{ cmd.villeArrivee }}</strong>
+              </span>
+            </div>
+
+            <div class="cmd-info">
+              <div class="info-line">
+                <span class="info-ico">🚚</span>
+                <span class="info-label">Transporteur</span>
+                <span class="info-value">{{ cmd.transporteurNom }}</span>
+              </div>
+              <div class="info-line">
+                <span class="info-ico">📦</span>
+                <span class="info-label">Colis</span>
+                <span class="info-value">{{ cmd.poids }} kg</span>
+              </div>
+              <div class="info-line">
+                <span class="info-ico">📅</span>
+                <span class="info-label">RDV</span>
+                <span class="info-value">{{ cmd.dateRdv | date:'dd MMM yyyy' }}</span>
+              </div>
+            </div>
+
+            <!-- Bouton "Noter" si livrée + pas encore notée -->
+            @if (cmd.statut === 'livree' && !estDejaNotee(cmd.id)) {
+              <button (click)="ouvrirModalNotation(cmd)" class="cmd-action cmd-action-accent">
+                ⭐ Noter ce transporteur
+              </button>
+            }
+            @else if (cmd.statut === 'livree' && estDejaNotee(cmd.id)) {
+              <div class="cmd-noted">
+                ⭐ Vous avez noté cette livraison
+              </div>
+            }
+
+            <a [routerLink]="['/commandes', cmd.id]" class="cmd-link">
+              🗺️ Voir le trajet sur la carte
+              <span class="cmd-link-arrow">→</span>
+            </a>
+
+          </article>
+
+        }
+      </div>
+    }
+  }
+
+
+  <!-- ============ MODAL DE NOTATION ============ -->
+  @if (commandeANoter()) {
+    <app-noter-commande
+      [commande]="commandeANoter()!.commande"
+      [transporteurId]="commandeANoter()!.transporteurId"
+      (ferme)="fermerModal()"
+      (noteEnvoyee)="noteEnvoyee()"
+    ></app-noter-commande>
+  }
+
+</div>

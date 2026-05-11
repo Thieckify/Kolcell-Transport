@@ -19,6 +19,11 @@ export class Login {
   // États (signals)
   envoiEnCours = signal(false);
   messageErreur = signal('');
+  showPassword = signal(false);
+
+  togglePassword(): void {
+    this.showPassword.update(v => !v);
+  }
 
   // Formulaire avec validation
   loginForm = this.fb.group({
@@ -49,8 +54,8 @@ export class Login {
     // Étape 4 : appel API
     this.authService.login(email, password).subscribe({
       next: () => {
-        // Étape 5a : succès → redirection
-        this.router.navigate(['/transporteurs']);
+        // Étape 5a : succès → redirection selon le rôle
+        this.attendreEtRediriger();
       },
       error: (err) => {
         // Étape 5b : erreur → message clair
@@ -59,6 +64,22 @@ export class Login {
         this.envoiEnCours.set(false);
       },
     });
+  }
+
+  // Polling : attend que currentProfile soit chargé puis redirige selon le rôle
+  private attendreEtRediriger(): void {
+    const verifier = () => {
+      const profil = this.authService.currentProfile();
+
+      if (profil) {
+        if (profil.role === 'admin')             this.router.navigate(['/admin']);
+        else if (profil.role === 'transporteur') this.router.navigate(['/transporteur']);
+        else                                      this.router.navigate(['/transporteurs']);
+      } else {
+        setTimeout(verifier, 100);
+      }
+    };
+    verifier();
   }
 
   // Traduit les erreurs techniques en messages clairs pour l'utilisateur

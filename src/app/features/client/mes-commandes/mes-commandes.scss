@@ -1,0 +1,364 @@
+// ============================================
+// MES COMMANDES — Style Linear / Notion
+// ============================================
+
+.commandes-page {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: var(--space-xl) var(--space-md);
+
+  @media (min-width: 768px) {
+    padding: var(--space-2xl) var(--space-lg);
+  }
+}
+
+
+// ============================================
+// HEADER
+// ============================================
+.page-head {
+  margin-bottom: var(--space-xl);
+
+  .page-head-text {
+    h1 {
+      font-size: var(--text-3xl);
+      font-weight: var(--font-bold);
+      letter-spacing: -0.02em;
+      margin: 0 0 var(--space-xs) 0;
+      color: var(--color-text);
+    }
+
+    p {
+      color: var(--color-text-light);
+      margin: 0;
+      font-size: var(--text-base);
+    }
+  }
+}
+
+
+// ============================================
+// TABS
+// ============================================
+.tabs {
+  display: flex;
+  gap: var(--space-md);
+  border-bottom: 1px solid var(--color-border);
+  margin-bottom: var(--space-xl);
+  overflow-x: auto;       // scroll horizontal sur mobile
+  -webkit-overflow-scrolling: touch;
+}
+
+.tab {
+  background: transparent;
+  border: none;
+  padding: var(--space-md) 0;
+  font-size: var(--text-base);
+  font-weight: var(--font-medium);
+  color: var(--color-text-light);
+  cursor: pointer;
+  border-bottom: 3px solid transparent;
+  margin-bottom: -1px;
+  transition: all var(--transition-base);
+  white-space: nowrap;
+
+  &:hover {
+    color: var(--color-text);
+  }
+
+  &.active {
+    color: var(--color-primary);
+    border-bottom-color: var(--color-primary);
+    font-weight: var(--font-semibold);
+  }
+
+  .tab-count {
+    color: var(--color-text-light);
+    font-weight: var(--font-normal);
+    margin-left: var(--space-xs);
+  }
+
+  &.active .tab-count {
+    color: var(--color-primary);
+  }
+}
+
+
+// ============================================
+// ÉTATS
+// ============================================
+.loading {
+  text-align: center;
+  padding: var(--space-3xl);
+  background: white;
+  border-radius: 28px;
+  box-shadow: var(--shadow-sm);
+  color: var(--color-text-light);
+  font-size: var(--text-lg);
+}
+
+.empty-state {
+  text-align: center;
+  padding: var(--space-3xl) var(--space-md);
+  background: white;
+  border-radius: 28px;
+  border: 1px solid var(--color-border-light);
+
+  .empty-icon {
+    font-size: 3rem;
+    margin-bottom: var(--space-md);
+    opacity: 0.5;
+  }
+
+  h3 {
+    font-size: var(--text-xl);
+    font-weight: var(--font-semibold);
+    margin: 0 0 var(--space-sm) 0;
+  }
+
+  p {
+    color: var(--color-text-light);
+    margin: 0 0 var(--space-lg) 0;
+  }
+}
+
+.btn-primary-pill {
+  display: inline-block;
+  padding: var(--space-sm) var(--space-lg);
+  background: var(--color-primary);
+  color: white;
+  border-radius: var(--radius-full);
+  font-weight: var(--font-semibold);
+  text-decoration: none;
+  transition: all var(--transition-base);
+  box-shadow: 0 4px 12px rgba(21, 128, 61, 0.2);
+
+  &:hover {
+    background: var(--color-primary-dark);
+    color: white;
+    text-decoration: none;
+    transform: translateY(-1px);
+    box-shadow: 0 6px 16px rgba(21, 128, 61, 0.3);
+  }
+}
+
+
+// ============================================
+// GRILLE DE CARTES
+// ============================================
+.commandes-grid {
+  display: grid;
+  gap: var(--space-md);
+  grid-template-columns: 1fr;
+
+  @media (min-width: 768px) {
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-lg);
+  }
+}
+
+
+// ============================================
+// CARTE COMMANDE
+// ============================================
+.cmd-card {
+  background: white;
+  border: 1px solid var(--color-border-light);
+  border-radius: 28px;
+  padding: var(--space-lg);
+  box-shadow: var(--shadow-xs);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  transition: all var(--transition-base);
+
+  &:hover {
+    box-shadow: var(--shadow-lg);
+    transform: translateY(-2px);
+  }
+
+  @media (min-width: 768px) {
+    padding: var(--space-xl);
+  }
+}
+
+
+// Header carte
+.cmd-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.cmd-id {
+  font-size: var(--text-sm);
+  font-weight: var(--font-semibold);
+  color: var(--color-text-light);
+  letter-spacing: 0.02em;
+}
+
+.cmd-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.25rem 0.75rem;
+  border-radius: var(--radius-full);
+  font-size: var(--text-xs);
+  font-weight: var(--font-semibold);
+  white-space: nowrap;
+
+  // Couleurs officielles du brief
+  &.cmd-badge-en_attente { background: #fef3c7; color: #b45309; }
+  &.cmd-badge-acceptee   { background: #dbeafe; color: #1d4ed8; }
+  &.cmd-badge-en_route   { background: #ede9fe; color: #6d28d9; }
+  &.cmd-badge-livree     { background: #dcfce7; color: #15803d; }
+  &.cmd-badge-annulee    { background: #fee2e2; color: #dc2626; }
+}
+
+
+// Trajet principal — typographie marquée
+.cmd-trip {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: var(--space-md);
+  background: var(--color-bg-soft);
+  border-radius: var(--radius-xl);
+  flex-wrap: wrap;
+
+  .trip-city {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-xs);
+    font-size: var(--text-lg);
+
+    .trip-pin { font-size: var(--text-base); }
+    strong {
+      font-weight: var(--font-semibold);
+      color: var(--color-text);
+    }
+  }
+
+  .trip-arrow {
+    color: var(--color-primary);
+    font-weight: var(--font-bold);
+    font-size: var(--text-lg);
+  }
+}
+
+
+// Infos secondaires
+.cmd-info {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.info-line {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  font-size: var(--text-sm);
+
+  .info-ico {
+    width: 1.25rem;
+    color: var(--color-text-light);
+    flex-shrink: 0;
+  }
+
+  .info-label {
+    color: var(--color-text-light);
+    min-width: 5.5rem;
+  }
+
+  .info-value {
+    color: var(--color-text);
+    font-weight: var(--font-medium);
+    flex: 1;
+  }
+}
+
+
+// Boutons conditionnels
+.cmd-action {
+  width: 100%;
+  padding: var(--space-sm) var(--space-md);
+  font-family: inherit;
+  font-size: var(--text-sm);
+  font-weight: var(--font-semibold);
+  border: 1.5px solid transparent;
+  border-radius: var(--radius-xl);
+  cursor: pointer;
+  transition: all var(--transition-base);
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+
+  // Danger outline (annuler)
+  &.cmd-action-danger {
+    background: white;
+    color: var(--color-danger);
+    border-color: var(--color-danger-light);
+
+    &:hover:not(:disabled) {
+      background: var(--color-danger-light);
+      border-color: var(--color-danger);
+    }
+  }
+
+  // Accent jaune (noter)
+  &.cmd-action-accent {
+    background: var(--color-accent-light);
+    color: #92400e;
+    border-color: #fde68a;
+
+    &:hover:not(:disabled) {
+      background: var(--color-accent);
+      color: white;
+      border-color: var(--color-accent-dark);
+    }
+  }
+}
+
+
+// Indication "déjà notée"
+.cmd-noted {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-sm) var(--space-md);
+  background: var(--color-bg-soft);
+  border-radius: var(--radius-xl);
+  font-size: var(--text-sm);
+  color: var(--color-text-light);
+}
+
+
+// Lien tracking
+.cmd-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--color-primary);
+  font-size: var(--text-sm);
+  font-weight: var(--font-semibold);
+  text-decoration: none;
+  padding-top: var(--space-sm);
+  border-top: 1px solid var(--color-border-light);
+  transition: color var(--transition-fast);
+
+  .cmd-link-arrow {
+    transition: transform var(--transition-base);
+  }
+
+  &:hover {
+    color: var(--color-primary-dark);
+    text-decoration: none;
+
+    .cmd-link-arrow {
+      transform: translateX(4px);
+    }
+  }
+}

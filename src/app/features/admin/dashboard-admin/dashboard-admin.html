@@ -1,0 +1,98 @@
+<div class="admin-page">
+
+  <!-- ============ HEADER ============ -->
+  <header class="admin-head">
+    <div class="admin-head-text">
+      <h1>👑 Bonjour {{ authService.currentProfile()?.nom ?? 'Admin' }}</h1>
+      <p>Voici un aperçu global de la plateforme Kolcell Transport.</p>
+    </div>
+  </header>
+
+
+  @if (chargement()) {
+    <div class="loading">⏳ Chargement des statistiques...</div>
+  }
+
+
+  @else if (stats()) {
+
+    <!-- ============ KPIs PRINCIPAUX ============ -->
+    <div class="kpi-grid">
+
+      <article class="kpi-card">
+        <div class="kpi-icon-circle bg-blue">👥</div>
+        <div class="kpi-info">
+          <p class="kpi-label">Utilisateurs</p>
+          <h3 class="kpi-value">{{ stats()!.nbUsers }}</h3>
+          <span class="kpi-trend trend-up">↗ Actifs</span>
+        </div>
+      </article>
+
+      <article class="kpi-card">
+        <div class="kpi-icon-circle bg-purple">🚚</div>
+        <div class="kpi-info">
+          <p class="kpi-label">Transporteurs</p>
+          <h3 class="kpi-value">{{ stats()!.nbTransporteurs }}</h3>
+          <span class="kpi-trend trend-info">Partenaires</span>
+        </div>
+      </article>
+
+      <article class="kpi-card">
+        <div class="kpi-icon-circle bg-amber">📦</div>
+        <div class="kpi-info">
+          <p class="kpi-label">Commandes</p>
+          <h3 class="kpi-value">{{ stats()!.nbCommandes }}</h3>
+          <span class="kpi-trend trend-yellow">Total</span>
+        </div>
+      </article>
+
+      <article class="kpi-card">
+        <div class="kpi-icon-circle bg-green">✅</div>
+        <div class="kpi-info">
+          <p class="kpi-label">Livraisons effectuées</p>
+          <h3 class="kpi-value">{{ stats()!.nbLivrees }}</h3>
+          <span class="kpi-trend trend-up">Succès</span>
+        </div>
+      </article>
+
+    </div>
+
+
+    <!-- ============ CARTES RACCOURCIS ============ -->
+    <h2 class="section-title">Accès rapides</h2>
+
+    <div class="shortcuts-grid">
+
+      <a [routerLink]="['/admin/utilisateurs']" class="shortcut-card">
+        <div class="shortcut-icon bg-blue">👥</div>
+        <h3>Gestion utilisateurs</h3>
+        <p>Modérer les clients, transporteurs et bannissements.</p>
+        <span class="shortcut-link">Accéder <span class="arrow">→</span></span>
+      </a>
+
+      <a [routerLink]="['/admin/transporteurs']" class="shortcut-card">
+        <div class="shortcut-icon bg-purple">🚚</div>
+        <h3>Gestion transporteurs</h3>
+        <p>Validation, suspension et gestion des sociétés de transport.</p>
+        <span class="shortcut-link">Accéder <span class="arrow">→</span></span>
+      </a>
+
+      <a [routerLink]="['/admin/commandes']" class="shortcut-card">
+        <div class="shortcut-icon bg-amber">📦</div>
+        <h3>Gestion commandes</h3>
+        <p>Consultation et supervision des commandes (RGPD).</p>
+        <span class="shortcut-link">Accéder <span class="arrow">→</span></span>
+      </a>
+
+      <a [routerLink]="['/admin/audit']" class="shortcut-card">
+        <div class="shortcut-icon bg-green">📜</div>
+        <h3>Journal d'audit</h3>
+        <p>Historique des actions sensibles effectuées par les admins.</p>
+        <span class="shortcut-link">Accéder <span class="arrow">→</span></span>
+      </a>
+
+    </div>
+
+  }
+
+</div>

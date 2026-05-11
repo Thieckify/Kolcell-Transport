@@ -1,152 +1,220 @@
-<div class="container auth-container">
-  <header class="page-header">
-    <h1>📝 Créer un compte</h1>
-    <p>Rejoignez Kolcell Transport en quelques secondes</p>
-  </header>
+<div class="auth-split">
 
-  <form [formGroup]="registerForm" (ngSubmit)="onSubmit()" class="card auth-card">
-    <!-- Messages succès / erreur -->
-    @if (messageSucces()) {
-      <div class="alert alert-success">{{ messageSucces() }}</div>
-    }
-    @if (messageErreur()) {
-      <div class="alert alert-danger">{{ messageErreur() }}</div>
-    }
+  <!-- ============== HERO GAUCHE ============== -->
+  <aside class="auth-hero">
+    <div class="hero-bg-gradient"></div>
+    <div class="hero-halo"></div>
 
-    <!-- Champ : nom -->
-    <div class="form-group">
-      <label for="nom">Nom complet *</label>
-      <input
-        id="nom"
-        type="text"
-        formControlName="nom"
-        placeholder="Ex: Aminata Diop"
-        autocomplete="name"
-      />
-      @if (f.nom.touched && f.nom.invalid) {
-        <small class="error">
-          @if (f.nom.errors?.['required']) {
-            Le nom est obligatoire.
-          }
-          @if (f.nom.errors?.['minlength']) {
-            Au moins 3 caractères.
-          }
-        </small>
-      }
+    <div class="hero-content">
+      <a [routerLink]="['/']" class="hero-logo">
+        <span class="hero-logo-icon">K</span>
+        <span class="hero-logo-name">Kolcell Transport</span>
+      </a>
+
+      <h1 class="hero-title">Rejoignez Kolcell Transport</h1>
+      <p class="hero-subtitle">
+        Une plateforme moderne pour envoyer vos colis partout au Sénégal.
+      </p>
+
+      <div class="hero-stats-card">
+        <div class="stat">
+          <p class="stat-num">+1200</p>
+          <p class="stat-label">Livraisons</p>
+        </div>
+        <div class="stat">
+          <p class="stat-num">98%</p>
+          <p class="stat-label">Satisfaction</p>
+        </div>
+        <div class="stat">
+          <p class="stat-num">24/7</p>
+          <p class="stat-label">Support</p>
+        </div>
+      </div>
     </div>
+  </aside>
 
-    <!-- Champ : téléphone -->
-    <div class="form-group">
-      <label for="telephone">Téléphone *</label>
-      <input
-        id="telephone"
-        type="tel"
-        formControlName="telephone"
-        placeholder="+221 77 123 45 67"
-        autocomplete="tel"
-      />
-      @if (f.telephone.touched && f.telephone.invalid) {
-        <small class="error">
-          @if (f.telephone.errors?.['required']) {
-            Le téléphone est obligatoire.
-          }
-          @if (f.telephone.errors?.['pattern']) {
-            Format invalide (ex: +221 77 123 45 67).
-          }
-        </small>
+
+  <!-- ============== FORM DROITE ============== -->
+  <main class="auth-main">
+    <div class="auth-card auth-card-wide">
+
+      <header class="auth-card-head">
+        <h2>Créer un compte client</h2>
+        <p>Envoyez vos colis en quelques minutes.</p>
+      </header>
+
+      <!-- Messages -->
+      @if (messageSucces()) {
+        <div class="auth-alert auth-alert-success">
+          <span>✅</span>
+          <p>{{ messageSucces() }}</p>
+        </div>
       }
+      @if (messageErreur()) {
+        <div class="auth-alert auth-alert-error">
+          <span>❌</span>
+          <p>{{ messageErreur() }}</p>
+        </div>
+      }
+
+
+      <form [formGroup]="registerForm" (ngSubmit)="onSubmit()" class="auth-form">
+
+        <!-- Nom + Téléphone (2 col) -->
+        <div class="field-row">
+          <div class="field">
+            <label for="nom">Nom complet</label>
+            <div class="input-wrap">
+              <span class="input-icon">👤</span>
+              <input
+                id="nom"
+                type="text"
+                formControlName="nom"
+                placeholder="Aminata Diop"
+                autocomplete="name"
+              />
+            </div>
+            @if (f.nom.touched && f.nom.invalid) {
+              <small class="field-error">
+                @if (f.nom.errors?.['required']) { Le nom est obligatoire. }
+                @if (f.nom.errors?.['minlength']) { Au moins 3 caractères. }
+              </small>
+            }
+          </div>
+
+          <div class="field">
+            <label for="telephone">Téléphone</label>
+            <div class="input-wrap">
+              <span class="input-icon">📱</span>
+              <input
+                id="telephone"
+                type="tel"
+                formControlName="telephone"
+                placeholder="+221 77 123 45 67"
+                autocomplete="tel"
+              />
+            </div>
+            @if (f.telephone.touched && f.telephone.invalid) {
+              <small class="field-error">
+                @if (f.telephone.errors?.['required']) { Le téléphone est obligatoire. }
+                @if (f.telephone.errors?.['pattern']) { Format invalide. }
+              </small>
+            }
+          </div>
+        </div>
+
+        <!-- Email -->
+        <div class="field">
+          <label for="email">Adresse email</label>
+          <div class="input-wrap">
+            <span class="input-icon">📧</span>
+            <input
+              id="email"
+              type="email"
+              formControlName="email"
+              placeholder="vous@email.com"
+              autocomplete="email"
+            />
+          </div>
+          @if (f.email.touched && f.email.invalid) {
+            <small class="field-error">
+              @if (f.email.errors?.['required']) { L'email est obligatoire. }
+              @if (f.email.errors?.['email']) { Format d'email invalide. }
+            </small>
+          }
+        </div>
+
+        <!-- Mot de passe + confirmation (2 col) -->
+        <div class="field-row">
+          <div class="field">
+            <label for="password">Mot de passe</label>
+            <div class="input-wrap">
+              <span class="input-icon">🔒</span>
+              <input
+                id="password"
+                [type]="showPassword() ? 'text' : 'password'"
+                formControlName="password"
+                placeholder="••••••••"
+                autocomplete="new-password"
+              />
+              <button
+                type="button"
+                class="input-toggle"
+                (click)="togglePassword()"
+                [attr.aria-label]="showPassword() ? 'Masquer' : 'Afficher'"
+              >
+                {{ showPassword() ? '🙈' : '👁️' }}
+              </button>
+            </div>
+            @if (f.password.touched && f.password.invalid) {
+              <small class="field-error">
+                @if (f.password.errors?.['required']) { Mot de passe obligatoire. }
+                @if (f.password.errors?.['minlength']) { Au moins 6 caractères. }
+              </small>
+            }
+          </div>
+
+          <div class="field">
+            <label for="confirmPassword">Confirmer</label>
+            <div class="input-wrap">
+              <span class="input-icon">🔒</span>
+              <input
+                id="confirmPassword"
+                [type]="showConfirmPassword() ? 'text' : 'password'"
+                formControlName="confirmPassword"
+                placeholder="••••••••"
+                autocomplete="new-password"
+              />
+              <button
+                type="button"
+                class="input-toggle"
+                (click)="toggleConfirmPassword()"
+                [attr.aria-label]="showConfirmPassword() ? 'Masquer' : 'Afficher'"
+              >
+                {{ showConfirmPassword() ? '🙈' : '👁️' }}
+              </button>
+            </div>
+            @if (f.confirmPassword.touched) {
+              @if (f.confirmPassword.errors?.['required']) {
+                <small class="field-error">La confirmation est obligatoire.</small>
+              }
+              @else if (registerForm.errors?.['passwordMismatch']) {
+                <small class="field-error">Les mots de passe ne correspondent pas.</small>
+              }
+            }
+          </div>
+        </div>
+
+
+        <!-- CTA -->
+        <button
+          type="submit"
+          class="btn-cta"
+          [disabled]="registerForm.invalid || envoiEnCours() || messageSucces()"
+        >
+          @if (envoiEnCours()) {
+            <span class="spinner"></span>
+            Création en cours...
+          } @else {
+            Créer mon compte
+          }
+        </button>
+
+
+        <!-- Liens secondaires -->
+        <div class="form-link-center">
+          Déjà inscrit ?
+          <a [routerLink]="['/login']">Se connecter</a>
+        </div>
+
+        <div class="form-link-center pro-link">
+          <a [routerLink]="['/register-transporteur']">
+            Vous êtes transporteur ? Inscription pro
+          </a>
+        </div>
+
+      </form>
     </div>
+  </main>
 
-    <!-- Champ : email -->
-    <div class="form-group">
-      <label for="email">Email *</label>
-      <input
-        id="email"
-        type="email"
-        formControlName="email"
-        placeholder="exemple@email.com"
-        autocomplete="email"
-      />
-      @if (f.email.touched && f.email.invalid) {
-        <small class="error">
-          @if (f.email.errors?.['required']) {
-            L'email est obligatoire.
-          }
-          @if (f.email.errors?.['email']) {
-            Format d'email invalide.
-          }
-        </small>
-      }
-    </div>
-
-    <!-- Champ : mot de passe -->
-    <div class="form-group">
-      <label for="password">Mot de passe *</label>
-      <input
-        id="password"
-        type="password"
-        formControlName="password"
-        placeholder="Au moins 6 caractères"
-        autocomplete="new-password"
-      />
-      @if (f.password.touched && f.password.invalid) {
-        <small class="error">
-          @if (f.password.errors?.['required']) {
-            Le mot de passe est obligatoire.
-          }
-          @if (f.password.errors?.['minlength']) {
-            Au moins 6 caractères.
-          }
-        </small>
-      }
-    </div>
-
-    <!-- Champ : confirmation mot de passe -->
-    <div class="form-group">
-      <label for="confirmPassword">Confirmer le mot de passe *</label>
-      <input
-        id="confirmPassword"
-        type="password"
-        formControlName="confirmPassword"
-        placeholder="Retapez le mot de passe"
-        autocomplete="new-password"
-      />
-      @if (f.confirmPassword.touched) {
-        <!-- Erreur de champ -->
-        @if (f.confirmPassword.errors?.['required']) {
-          <small class="error">La confirmation est obligatoire.</small>
-        }
-        <!-- Erreur du GROUPE (les 2 mots de passe diffèrent) -->
-        @else if (registerForm.errors?.['passwordMismatch']) {
-          <small class="error">❌ Les mots de passe ne correspondent pas.</small>
-        }
-      }
-    </div>
-
-    <!-- Bouton : désactivé si invalide, en cours, ou si succès affiché -->
-    <button
-      type="submit"
-      class="btn btn-primary btn-submit"
-      [disabled]="registerForm.invalid || envoiEnCours() || messageSucces()"
-    >
-      @if (envoiEnCours()) {
-        Création en cours...
-      } @else {
-        Créer mon compte
-      }
-    </button>
-
-    <!-- Lien vers login -->
-    <p class="auth-footer">
-      Déjà inscrit ?
-      <a [routerLink]="['/login']">Se connecter</a>
-    </p>
-    
-      
-
-    <p class="auth-footer">
-      Vous êtes transporteur ?
-      <a [routerLink]="['/register-transporteur']">Inscription pro</a>
-    </p>
-  </form>
 </div>

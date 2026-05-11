@@ -5,6 +5,7 @@ import { MesCommandesService } from '../../../core/services/mes-commandes';
 import { CommandeService } from '../../../core/services/commande';
 import { Commande } from '../../../core/models/commande.model';
 import { Transporteur } from '../../../core/models/transporteur.model';
+import { NotificationService } from '../../../core/services/notification';
 
 @Component({
   selector: 'app-livraisons-transporteur',
@@ -17,6 +18,7 @@ export class LivraisonsTransporteur implements OnInit {
   // Injections
   private mesCommandesService = inject(MesCommandesService);
   private commandeService = inject(CommandeService);
+  private notificationService = inject(NotificationService);
 
   // États (signals)
   commandes = signal<Commande[]>([]);
@@ -72,12 +74,27 @@ export class LivraisonsTransporteur implements OnInit {
     this.actionEnCours.set(commande.id);
 
     this.commandeService.updateStatut(commande.id, nouveauStatut).subscribe({
-      next: (commandeMaj) => {
+            next: (commandeMaj) => {
         const liste = this.commandes().map(c =>
           c.id === commandeMaj.id ? commandeMaj : c
         );
         this.commandes.set(liste);
         this.actionEnCours.set(null);
+
+        // Notif au client
+        if (commandeMaj.clientId) {
+          const config = nouveauStatut === 'en_route'
+            ? { type: 'commande_en_route', titre: '🚚 Votre colis est en route', emoji: 'est en route' }
+            : { type: 'commande_livree',  titre: '✅ Commande livrée',           emoji: 'a été livrée' };
+
+          this.notificationService.create(
+            commandeMaj.clientId,
+            config.type,
+            config.titre,
+            `Votre commande #${commandeMaj.id} ${config.emoji}.`,
+            '/mes-commandes'
+          ).subscribe();
+        }
       },
       error: (err) => {
         console.error('Erreur changement statut:', err);

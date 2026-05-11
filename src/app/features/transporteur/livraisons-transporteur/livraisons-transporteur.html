@@ -1,141 +1,181 @@
-<div class="container">
+<div class="commandes-page">
 
-  <header class="page-header">
-    <h1>🚚 Mes livraisons</h1>
-    <p>Suivez et faites avancer vos commandes</p>
+  <!-- ============ HEADER ============ -->
+  <header class="page-head">
+    <a [routerLink]="['/transporteur']" class="back-link">← Retour au dashboard</a>
+    <div class="page-head-text">
+      <h1>🚚 Mes livraisons</h1>
+      <p>Suivez et faites avancer vos commandes en cours.</p>
+    </div>
   </header>
 
-  <a [routerLink]="['/transporteur']" class="btn-back">
-    ← Retour au dashboard
-  </a>
 
-  <!-- Onglets : Actives / Historique -->
+  <!-- ============ TABS ============ -->
   <div class="tabs">
     <button
       class="tab"
       [class.active]="ongletActif() === 'actives'"
       (click)="ongletActif.set('actives')"
     >
-      🚚 Actives ({{ livraisonsActives().length }})
+      Actives <span class="tab-count">({{ livraisonsActives().length }})</span>
     </button>
     <button
       class="tab"
       [class.active]="ongletActif() === 'historique'"
       (click)="ongletActif.set('historique')"
     >
-      📋 Historique ({{ historique().length }})
+      Historique <span class="tab-count">({{ historique().length }})</span>
     </button>
   </div>
 
-  <!-- États : chargement, vide, liste -->
+
+  <!-- ============ CHARGEMENT ============ -->
   @if (chargement()) {
     <div class="loading">⏳ Chargement de vos livraisons...</div>
   }
 
-  @else if (ongletActif() === 'actives') {
-        @if (livraisonsActives().length === 0) {
-      <div class="empty-state">
-        <p>📭 Aucune livraison active</p>
-        <small>Acceptez une demande pour commencer.</small>
-      </div>
-    }
 
-    @else {
-      <div class="livraisons-list">
+  <!-- ============ ONGLET ACTIVES ============ -->
+  @else if (ongletActif() === 'actives') {
+    @if (livraisonsActives().length === 0) {
+      <div class="empty-state">
+        <div class="empty-icon">📭</div>
+        <h3>Aucune livraison active</h3>
+        <p>Acceptez une demande pour commencer.</p>
+      </div>
+    } @else {
+      <div class="commandes-grid">
         @for (cmd of livraisonsActives(); track cmd.id) {
 
-          <article class="livraison-card card" [class]="'statut-' + cmd.statut">
+          <article class="cmd-card">
 
-            <!-- En-tête : ID + badge statut -->
-            <div class="card-header">
-              <h3>Commande #{{ cmd.id }}</h3>
-              <span class="badge" [class]="'badge-' + cmd.statut">
+            <header class="cmd-card-head">
+              <span class="cmd-id">#KC{{ cmd.id }}</span>
+              <span class="cmd-badge" [class]="'cmd-badge-' + cmd.statut">
                 @if (cmd.statut === 'acceptee') { 👍 Acceptée }
                 @else if (cmd.statut === 'en_route') { 🚚 En route }
               </span>
+            </header>
+
+            <div class="cmd-trip">
+              <span class="trip-city">
+                <span class="trip-pin">📍</span>
+                <strong>{{ cmd.villeDepart }}</strong>
+              </span>
+              <span class="trip-arrow">→</span>
+              <span class="trip-city">
+                <span class="trip-pin">🏁</span>
+                <strong>{{ cmd.villeArrivee }}</strong>
+              </span>
             </div>
 
-            <!-- Trajet -->
-            <div class="trajet">
-              <span>📍 <strong>{{ cmd.villeDepart }}</strong></span>
-              <span class="arrow">→</span>
-              <span>🏁 <strong>{{ cmd.villeArrivee }}</strong></span>
+            <div class="cmd-info">
+              <div class="info-line">
+                <span class="info-ico">👤</span>
+                <span class="info-label">Client</span>
+                <span class="info-value">{{ cmd.nomClient }}</span>
+              </div>
+              <div class="info-line">
+                <span class="info-ico">📞</span>
+                <span class="info-label">Téléphone</span>
+                <span class="info-value">{{ cmd.telephone }}</span>
+              </div>
+              <div class="info-line">
+                <span class="info-ico">📦</span>
+                <span class="info-label">Colis</span>
+                <span class="info-value">{{ cmd.poids }} kg</span>
+              </div>
+              <div class="info-line">
+                <span class="info-ico">📅</span>
+                <span class="info-label">RDV</span>
+                <span class="info-value">{{ cmd.dateRdv | date:'dd MMM yyyy' }}</span>
+              </div>
             </div>
 
-            <!-- Détails -->
-            <div class="details">
-              <p><strong>👤 Client :</strong> {{ cmd.nomClient }}</p>
-              <p><strong>📞 Téléphone :</strong> {{ cmd.telephone }}</p>
-              <p><strong>📦 Colis :</strong> {{ cmd.description }} ({{ cmd.poids }} kg)</p>
-              <p><strong>📅 RDV :</strong> {{ cmd.dateRdv | date:'fullDate' }}</p>
-            </div>
-
-            <!-- Bouton d'action selon le statut -->
-            <div class="actions">
-              @if (cmd.statut === 'acceptee') {
-                <button
-                  (click)="marquerEnRoute(cmd)"
-                  [disabled]="actionEnCours() === cmd.id"
-                  class="btn btn-primary"
-                >
-                  @if (actionEnCours() === cmd.id) { Traitement... }
-                  @else { 🚚 Je pars }
-                </button>
-              }
-
-              @else if (cmd.statut === 'en_route') {
-                <button
-                  (click)="marquerLivree(cmd)"
-                  [disabled]="actionEnCours() === cmd.id"
-                  class="btn btn-success"
-                >
-                  @if (actionEnCours() === cmd.id) { Traitement... }
-                  @else { ✅ Marquer livrée }
-                </button>
-              }
-            </div>
+            <!-- Bouton conditionnel selon le statut -->
+            @if (cmd.statut === 'acceptee') {
+              <button
+                (click)="marquerEnRoute(cmd)"
+                [disabled]="actionEnCours() === cmd.id"
+                class="cmd-action cmd-action-primary"
+              >
+                @if (actionEnCours() === cmd.id) { Traitement... }
+                @else { 🚚 Je pars }
+              </button>
+            }
+            @else if (cmd.statut === 'en_route') {
+              <button
+                (click)="marquerLivree(cmd)"
+                [disabled]="actionEnCours() === cmd.id"
+                class="cmd-action cmd-action-success"
+              >
+                @if (actionEnCours() === cmd.id) { Traitement... }
+                @else { ✓ Marquer livrée }
+              </button>
+            }
 
           </article>
+
         }
       </div>
     }
   }
 
-  @else {
-        @if (historique().length === 0) {
-      <div class="empty-state">
-        <p>📭 Aucune livraison terminée</p>
-        <small>Vos commandes terminées apparaîtront ici.</small>
-      </div>
-    }
 
-    @else {
-      <div class="livraisons-list">
+  <!-- ============ ONGLET HISTORIQUE ============ -->
+  @else {
+    @if (historique().length === 0) {
+      <div class="empty-state">
+        <div class="empty-icon">📭</div>
+        <h3>Aucune livraison terminée</h3>
+        <p>Vos commandes terminées apparaîtront ici.</p>
+      </div>
+    } @else {
+      <div class="commandes-grid">
         @for (cmd of historique(); track cmd.id) {
 
-          <article class="livraison-card card" [class]="'statut-' + cmd.statut">
+          <article class="cmd-card">
 
-            <div class="card-header">
-              <h3>Commande #{{ cmd.id }}</h3>
-              <span class="badge" [class]="'badge-' + cmd.statut">
-                @if (cmd.statut === 'livree') { ✅ Livrée }
-                @else if (cmd.statut === 'annulee') { ❌ Annulée }
+            <header class="cmd-card-head">
+              <span class="cmd-id">#KC{{ cmd.id }}</span>
+              <span class="cmd-badge" [class]="'cmd-badge-' + cmd.statut">
+                @if (cmd.statut === 'livree') { ✓ Livrée }
+                @else if (cmd.statut === 'annulee') { ✕ Annulée }
+              </span>
+            </header>
+
+            <div class="cmd-trip">
+              <span class="trip-city">
+                <span class="trip-pin">📍</span>
+                <strong>{{ cmd.villeDepart }}</strong>
+              </span>
+              <span class="trip-arrow">→</span>
+              <span class="trip-city">
+                <span class="trip-pin">🏁</span>
+                <strong>{{ cmd.villeArrivee }}</strong>
               </span>
             </div>
 
-            <div class="trajet">
-              <span>📍 <strong>{{ cmd.villeDepart }}</strong></span>
-              <span class="arrow">→</span>
-              <span>🏁 <strong>{{ cmd.villeArrivee }}</strong></span>
-            </div>
-
-            <div class="details">
-              <p><strong>👤 Client :</strong> {{ cmd.nomClient }}</p>
-              <p><strong>📦 Colis :</strong> {{ cmd.description }} ({{ cmd.poids }} kg)</p>
-              <p><strong>📅 RDV :</strong> {{ cmd.dateRdv | date:'fullDate' }}</p>
+            <div class="cmd-info">
+              <div class="info-line">
+                <span class="info-ico">👤</span>
+                <span class="info-label">Client</span>
+                <span class="info-value">{{ cmd.nomClient }}</span>
+              </div>
+              <div class="info-line">
+                <span class="info-ico">📦</span>
+                <span class="info-label">Colis</span>
+                <span class="info-value">{{ cmd.poids }} kg</span>
+              </div>
+              <div class="info-line">
+                <span class="info-ico">📅</span>
+                <span class="info-label">RDV</span>
+                <span class="info-value">{{ cmd.dateRdv | date:'dd MMM yyyy' }}</span>
+              </div>
             </div>
 
           </article>
+
         }
       </div>
     }

@@ -1,0 +1,80 @@
+<div class="form-page">
+
+  <a [routerLink]="['/mes-commandes']" class="back-link">← Retour à mes commandes</a>
+
+  <header class="form-head">
+    <h1>⚙️ Mon profil</h1>
+    <p>Modifiez vos informations personnelles.</p>
+  </header>
+
+
+  @if (messageSucces()) {
+    <div class="form-alert form-alert-success">
+      <span>✅</span><p>{{ messageSucces() }}</p>
+    </div>
+  }
+  @if (messageErreur()) {
+    <div class="form-alert form-alert-error">
+      <span>❌</span><p>{{ messageErreur() }}</p>
+    </div>
+  }
+
+
+  <form [formGroup]="profilForm" (ngSubmit)="onSubmit()" class="form-card">
+
+    <!-- Lecture seule -->
+    <div class="info-box">
+      <span class="info-box-icon">📧</span>
+      <div class="info-box-text">
+        <p class="info-box-label">Email</p>
+        <p class="info-box-value">{{ authService.currentUser()?.email }}</p>
+      </div>
+      <span class="info-box-badge">Non modifiable</span>
+    </div>
+
+    <div class="info-box">
+      <span class="info-box-icon">🎭</span>
+      <div class="info-box-text">
+        <p class="info-box-label">Rôle</p>
+        <p class="info-box-value">{{ authService.currentProfile()?.role }}</p>
+      </div>
+      <span class="info-box-badge">Non modifiable</span>
+    </div>
+
+
+    <!-- Modifiables -->
+    <div class="field">
+      <label for="nom">Nom complet *</label>
+      <input id="nom" type="text" formControlName="nom" placeholder="Ex: Aminata Diop" autocomplete="name" />
+      @if (f.nom.touched && f.nom.invalid) {
+        <small class="field-error">
+          @if (f.nom.errors?.['required']) { Le nom est obligatoire. }
+          @if (f.nom.errors?.['minlength']) { Au moins 3 caractères. }
+        </small>
+      }
+    </div>
+
+    <div class="field">
+      <label for="telephone">Téléphone <small>(optionnel)</small></label>
+      <input id="telephone" type="tel" formControlName="telephone" placeholder="+221 77 123 45 67" autocomplete="tel" />
+      @if (f.telephone.touched && f.telephone.invalid) {
+        <small class="field-error">Format invalide.</small>
+      }
+    </div>
+
+
+    <button
+      type="submit"
+      class="form-cta"
+      [disabled]="profilForm.invalid || enregistrement()"
+    >
+      @if (enregistrement()) {
+        <span class="form-spinner"></span> Enregistrement...
+      } @else {
+        💾 Enregistrer les modifications
+      }
+    </button>
+
+  </form>
+
+</div>

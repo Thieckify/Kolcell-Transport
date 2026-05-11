@@ -1,76 +1,99 @@
-<div class="container">
+<div class="commandes-page">
 
-  <!-- En-tête -->
-  <header class="page-header">
-    <h1>📥 Mes demandes</h1>
-    <p>Acceptez ou refusez les commandes adressées à votre société</p>
+  <!-- ============ HEADER ============ -->
+  <header class="page-head">
+    <a [routerLink]="['/transporteur']" class="back-link">← Retour au dashboard</a>
+    <div class="page-head-text">
+      <h1>📥 Mes demandes</h1>
+      <p>Acceptez ou refusez les nouvelles demandes adressées à votre société.</p>
+    </div>
   </header>
 
-  <!-- Bouton retour dashboard -->
-  <a [routerLink]="['/transporteur']" class="btn-back">
-    ← Retour au dashboard
-  </a>
 
-  <!-- 3 états : chargement, vide, liste -->
+  <!-- ============ ÉTATS ============ -->
   @if (chargement()) {
     <div class="loading">⏳ Chargement des demandes...</div>
   }
 
   @else if (demandesEnAttente().length === 0) {
     <div class="empty-state">
-      <p>🎉 Aucune demande en attente !</p>
-      <small>Toutes vos commandes ont été traitées.</small>
+      <div class="empty-icon">🎉</div>
+      <h3>Aucune demande en attente</h3>
+      <p>Toutes vos commandes ont été traitées. Bon travail !</p>
     </div>
   }
 
   @else {
-        <p class="results-count">
-      {{ demandesEnAttente().length }} demande(s) en attente
+
+    <p class="results-count">
+      <strong>{{ demandesEnAttente().length }}</strong> demande(s) en attente
     </p>
 
-    <div class="demandes-list">
+    <div class="commandes-grid">
       @for (cmd of demandesEnAttente(); track cmd.id) {
 
-        <article class="demande-card card">
+        <article class="cmd-card">
 
-          <!-- En-tête : ID + badge statut -->
-          <div class="demande-header">
-            <h3>Commande #{{ cmd.id }}</h3>
-            <span class="badge badge-warning">⏳ En attente</span>
+          <!-- Header : ID + badge -->
+          <header class="cmd-card-head">
+            <span class="cmd-id">#KC{{ cmd.id }}</span>
+            <span class="cmd-badge cmd-badge-en_attente">⏳ En attente</span>
+          </header>
+
+          <!-- Trajet principal -->
+          <div class="cmd-trip">
+            <span class="trip-city">
+              <span class="trip-pin">📍</span>
+              <strong>{{ cmd.villeDepart }}</strong>
+            </span>
+            <span class="trip-arrow">→</span>
+            <span class="trip-city">
+              <span class="trip-pin">🏁</span>
+              <strong>{{ cmd.villeArrivee }}</strong>
+            </span>
           </div>
 
-          <!-- Trajet -->
-          <div class="trajet">
-            <span>📍 <strong>{{ cmd.villeDepart }}</strong></span>
-            <span class="arrow">→</span>
-            <span>🏁 <strong>{{ cmd.villeArrivee }}</strong></span>
+          <!-- Infos secondaires -->
+          <div class="cmd-info">
+            <div class="info-line">
+              <span class="info-ico">👤</span>
+              <span class="info-label">Client</span>
+              <span class="info-value">{{ cmd.nomClient }}</span>
+            </div>
+            <div class="info-line">
+              <span class="info-ico">📞</span>
+              <span class="info-label">Téléphone</span>
+              <span class="info-value">{{ cmd.telephone }}</span>
+            </div>
+            <div class="info-line">
+              <span class="info-ico">📦</span>
+              <span class="info-label">Colis</span>
+              <span class="info-value">{{ cmd.poids }} kg — {{ cmd.description }}</span>
+            </div>
+            <div class="info-line">
+              <span class="info-ico">📅</span>
+              <span class="info-label">RDV</span>
+              <span class="info-value">{{ cmd.dateRdv | date:'dd MMM yyyy' }}</span>
+            </div>
           </div>
 
-          <!-- Détails -->
-          <div class="details">
-            <p><strong>👤 Client :</strong> {{ cmd.nomClient }}</p>
-            <p><strong>📞 Téléphone :</strong> {{ cmd.telephone }}</p>
-            <p><strong>📦 Colis :</strong> {{ cmd.description }} ({{ cmd.poids }} kg)</p>
-            <p><strong>📅 RDV :</strong> {{ cmd.dateRdv | date:'fullDate' }}</p>
-          </div>
-
-          <!-- Boutons d'action -->
-          <div class="actions">
+          <!-- Actions : Accepter / Refuser -->
+          <div class="cmd-actions-row">
             <button
               (click)="accepter(cmd)"
               [disabled]="actionEnCours() === cmd.id"
-              class="btn btn-success"
+              class="cmd-action cmd-action-success"
             >
               @if (actionEnCours() === cmd.id) { Traitement... }
-              @else { ✅ Accepter }
+              @else { ✓ Accepter }
             </button>
 
             <button
               (click)="refuser(cmd)"
               [disabled]="actionEnCours() === cmd.id"
-              class="btn btn-danger"
+              class="cmd-action cmd-action-danger"
             >
-              ❌ Refuser
+              ✕ Refuser
             </button>
           </div>
 
@@ -78,6 +101,7 @@
 
       }
     </div>
+
   }
 
 </div>

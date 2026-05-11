@@ -1,86 +1,140 @@
-<div class="container">
+<div class="vitrine-page">
 
-  <header class="page-header">
-    <h1>🚚 Nos Transporteurs</h1>
-    <p>Trouvez le transporteur idéal pour votre destination</p>
+  <!-- ============ HEADER ============ -->
+  <header class="page-head">
+    <div class="page-head-text">
+      <h1>🚚 Nos Transporteurs</h1>
+      <p>Découvrez nos sociétés de transport partenaires partout au Sénégal.</p>
+    </div>
   </header>
 
-  <!-- Avec un signal, on décompose [(ngModel)] en lecture + écriture -->
-  <div class="search-bar">
-    <input
-      type="text"
-      placeholder="Rechercher par destination ou nom (ex: Saint-Louis, Téranga...)"
-      [ngModel]="recherche()"
-      (ngModelChange)="recherche.set($event)"
-      class="search-input"
-    />
+
+  <!-- ============ BARRE FILTRES ============ -->
+  <div class="filters-bar">
+    <div class="search-wrap">
+      <span class="search-icon">🔍</span>
+      <input
+        type="text"
+        placeholder="Rechercher un transporteur, une ville…"
+        [ngModel]="recherche()"
+        (ngModelChange)="recherche.set($event)"
+      />
+    </div>
+
+    <select class="filter-select" [ngModel]="destinationFiltre()" (ngModelChange)="destinationFiltre.set($event)">
+      <option value="tous">Toutes les destinations</option>
+      @for (v of destinationsUniques(); track v) {
+        <option [value]="v">{{ v }}</option>
+      }
+    </select>
+
+    <select class="filter-select" [ngModel]="dispoFiltre()" (ngModelChange)="dispoFiltre.set($event)">
+      <option value="tous">Disponibilité</option>
+      <option value="disponible">Disponibles</option>
+      <option value="occupe">Indisponibles</option>
+    </select>
+
+    <select class="filter-select" [ngModel]="triFiltre()" (ngModelChange)="triFiltre.set($event)">
+      <option value="note">Mieux notés</option>
+      <option value="prix-asc">Prix croissant</option>
+      <option value="prix-desc">Prix décroissant</option>
+    </select>
   </div>
 
 
-  <!-- 3 états possibles : chargement, erreur, succès -->
+  <!-- ============ COMPTEUR ============ -->
+  <p class="results-count">
+    <strong>{{ transporteursFiltres().length }}</strong>
+    transporteur{{ transporteursFiltres().length > 1 ? 's' : '' }} trouvé{{ transporteursFiltres().length > 1 ? 's' : '' }}
+  </p>
+
+
+  <!-- ============ ÉTATS ============ -->
   @if (chargement()) {
-    <div class="loading">
-      <p>⏳ Chargement des transporteurs...</p>
-    </div>
+    <div class="loading">⏳ Chargement des transporteurs...</div>
   }
 
   @else if (erreur()) {
-    <div class="error-box">
-      <p>❌ {{ erreur() }}</p>
-      <button (click)="chargerTransporteurs()" class="btn btn-primary">
-        Réessayer
-      </button>
+    <div class="empty-state">
+      <div class="empty-icon">❌</div>
+      <h3>Erreur de chargement</h3>
+      <p>{{ erreur() }}</p>
+      <button (click)="chargerTransporteurs()" class="btn-retry">Réessayer</button>
     </div>
   }
 
+  @else if (transporteursFiltres().length === 0) {
+    <div class="empty-state">
+      <div class="empty-icon">🔎</div>
+      <h3>Aucun transporteur trouvé</h3>
+      <p>Essayez d'ajuster vos filtres de recherche.</p>
+    </div>
+  }
+
+
+  <!-- ============ GRILLE ============ -->
   @else {
-    <p class="results-count">
-      {{ transporteursFiltres().length }} transporteur(s) trouvé(s)
-    </p>
-
-    <div class="grid">
-      <!-- track t.id : clé unique obligatoire pour la performance -->
+    <div class="vitrine-grid">
       @for (t of transporteursFiltres(); track t.id) {
-        <article class="card transporteur-card">
 
-          <img [src]="t.imageUrl" [alt]="t.nom" class="card-image" />
+        <article class="vit-card">
 
-          <span
-            class="badge"
-            [class.badge-success]="t.disponible"
-            [class.badge-danger]="!t.disponible"
-          >
-            {{ t.disponible ? 'Disponible' : 'Indisponible' }}
-          </span>
+          <!-- Image bannière -->
+          <div class="vit-image">
+            <img [src]="t.imageUrl" [alt]="t.nom" />
+            <span class="vit-badge" [class.vit-badge-dispo]="t.disponible" [class.vit-badge-occupe]="!t.disponible">
+              <span class="vit-badge-dot"></span>
+              {{ t.disponible ? 'Disponible' : 'Occupé' }}
+            </span>
+            <div class="vit-logo">{{ initiale(t.nom) }}</div>
+          </div>
 
-          <div class="card-body">
-            <h3>{{ t.nom }}</h3>
-            <p class="description">{{ t.description }}</p>
+          <!-- Contenu -->
+          <div class="vit-body">
 
-            <div class="destinations">
-              @for (dest of t.destinations; track dest) {
-                <span class="tag">{{ dest }}</span>
+            <div class="vit-head">
+              <h3>{{ t.nom }}</h3>
+              <span class="vit-rating">⭐ {{ t.noteEtoiles }}</span>
+            </div>
+
+            <p class="vit-description">{{ t.description }}</p>
+
+            <!-- Tags destinations -->
+            <div class="vit-tags">
+              @for (dest of t.destinations.slice(0, 3); track dest) {
+                <span class="vit-tag">{{ dest }}</span>
+              }
+              @if (t.destinations.length > 3) {
+                <span class="vit-tag vit-tag-more">+{{ t.destinations.length - 3 }}</span>
               }
             </div>
 
-            <div class="card-info">
-              <!-- pipe number : formate avec séparateurs (5000 → "5 000") -->
-              <span class="prix">À partir de {{ t.prixDepart | number }} FCFA</span>
-              <span class="note">⭐ {{ t.noteEtoiles }}/5</span>
+            <!-- Footer : prix + bouton -->
+            <div class="vit-foot">
+              <div>
+                <p class="vit-price-label">À partir de</p>
+                <p class="vit-price">{{ t.prixDepart | number }} FCFA</p>
+              </div>
+              <a [routerLink]="['/transporteurs', t.id]" class="vit-btn">
+                Voir détails <span class="vit-btn-arrow">→</span>
+              </a>
             </div>
 
-            <a [routerLink]="['/transporteurs', t.id]" class="btn btn-primary">
-              Voir détails
-            </a>
           </div>
-
         </article>
-      }
-      @empty {
-        <p class="no-results">
-          😢 Aucun transporteur trouvé pour "<strong>{{ recherche() }}</strong>"
-        </p>
+
       }
     </div>
+
+
+    <!-- Bloc confiance -->
+    <div class="trust-block">
+      <span class="trust-icon">🛡️</span>
+      <div class="trust-text">
+        <strong>Tous nos transporteurs sont vérifiés</strong>
+        <p>Nous vérifions l'identité et les documents de tous nos partenaires.</p>
+      </div>
+    </div>
   }
+
 </div>

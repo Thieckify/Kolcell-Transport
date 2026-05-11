@@ -34,6 +34,16 @@ export class Register {
   envoiEnCours = signal(false);
   messageErreur = signal('');
   messageSucces = signal('');
+  showPassword = signal(false);
+  showConfirmPassword = signal(false);
+
+  togglePassword(): void {
+    this.showPassword.update(v => !v);
+  }
+
+  toggleConfirmPassword(): void {
+    this.showConfirmPassword.update(v => !v);
+  }
 
     // Formulaire avec validation croisée (mots de passe identiques)
   registerForm = this.fb.group({
@@ -76,8 +86,8 @@ export class Register {
         this.messageSucces.set('✅ Compte créé avec succès ! Redirection...');
         this.envoiEnCours.set(false);
 
-        // Si Supabase a auto-loggé, on attend juste un peu pour que onAuthStateChange ait lieu
-        setTimeout(() => this.router.navigate(['/transporteurs']), 1500);
+        // Attendre la session puis rediriger selon le rôle
+        setTimeout(() => this.attendreEtRediriger(), 1500);
       },
       error: (err) => {
         console.error('Erreur register:', err);
@@ -85,6 +95,23 @@ export class Register {
         this.envoiEnCours.set(false);
       }
     });
+  }
+
+
+  // Polling : attend que currentProfile soit chargé puis redirige selon le rôle
+  private attendreEtRediriger(): void {
+    const verifier = () => {
+      const profil = this.authService.currentProfile();
+
+      if (profil) {
+        if (profil.role === 'admin')             this.router.navigate(['/admin']);
+        else if (profil.role === 'transporteur') this.router.navigate(['/transporteur']);
+        else                                      this.router.navigate(['/transporteurs']);
+      } else {
+        setTimeout(verifier, 100);
+      }
+    };
+    verifier();
   }
 
 

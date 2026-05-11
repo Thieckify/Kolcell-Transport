@@ -1,69 +1,152 @@
-<div class="container auth-container">
+<!-- ============================================
+     LAYOUT SPLIT 50/50 (desktop) — STACK (mobile)
+     ============================================ -->
+<div class="auth-split">
 
-  <header class="page-header">
-    <h1>🔐 Connexion</h1>
-    <p>Connectez-vous pour gérer vos commandes</p>
-  </header>
+  <!-- ============== HERO GAUCHE ============== -->
+  <aside class="auth-hero">
+    <div class="hero-bg-gradient"></div>
+    <div class="hero-halo"></div>
 
-    <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="card auth-card">
+    <div class="hero-content">
+      <a [routerLink]="['/']" class="hero-logo">
+        <span class="hero-logo-icon">K</span>
+        <span class="hero-logo-name">Kolcell Transport</span>
+      </a>
 
-    <!-- Message d'erreur si login échoue -->
-    @if (messageErreur()) {
-      <div class="alert alert-danger">{{ messageErreur() }}</div>
-    }
+      <h1 class="hero-title">Bon retour !</h1>
+      <p class="hero-subtitle">
+        Une plateforme moderne pour envoyer vos colis partout au Sénégal.
+      </p>
 
-        <!-- Champ : email -->
-    <div class="form-group">
-      <label for="email">Email *</label>
-      <input
-        id="email"
-        type="email"
-        formControlName="email"
-        placeholder="exemple@email.com"
-        autocomplete="email"
-      />
-      @if (f.email.touched && f.email.invalid) {
-        <small class="error">
-          @if (f.email.errors?.['required']) { L'email est obligatoire. }
-          @if (f.email.errors?.['email']) { Format d'email invalide. }
-        </small>
-      }
+      <div class="hero-stats-card">
+        <div class="stat">
+          <p class="stat-num">+1200</p>
+          <p class="stat-label">Livraisons</p>
+        </div>
+        <div class="stat">
+          <p class="stat-num">98%</p>
+          <p class="stat-label">Satisfaction</p>
+        </div>
+        <div class="stat">
+          <p class="stat-num">24/7</p>
+          <p class="stat-label">Support</p>
+        </div>
+      </div>
     </div>
+  </aside>
 
-    <!-- Champ : mot de passe -->
-    <div class="form-group">
-      <label for="password">Mot de passe *</label>
-      <input
-        id="password"
-        type="password"
-        formControlName="password"
-        placeholder="Au moins 6 caractères"
-        autocomplete="current-password"
-      />
-      @if (f.password.touched && f.password.invalid) {
-        <small class="error">
-          @if (f.password.errors?.['required']) { Le mot de passe est obligatoire. }
-          @if (f.password.errors?.['minlength']) { Au moins 6 caractères. }
-        </small>
+
+  <!-- ============== FORM DROITE ============== -->
+  <main class="auth-main">
+    <div class="auth-card">
+
+      <header class="auth-card-head">
+        <h2>Se connecter</h2>
+        <p>Accédez à votre espace Kolcell.</p>
+      </header>
+
+      <!-- Erreur -->
+      @if (messageErreur()) {
+        <div class="auth-alert auth-alert-error">
+          <span>❌</span>
+          <p>{{ messageErreur() }}</p>
+        </div>
       }
+
+
+      <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="auth-form">
+
+        <!-- Email -->
+        <div class="field">
+          <label for="email">Adresse email</label>
+          <div class="input-wrap">
+            <span class="input-icon">📧</span>
+            <input
+              id="email"
+              type="email"
+              formControlName="email"
+              placeholder="vous@email.com"
+              autocomplete="email"
+            />
+          </div>
+          @if (f.email.touched && f.email.invalid) {
+            <small class="field-error">
+              @if (f.email.errors?.['required']) { L'email est obligatoire. }
+              @if (f.email.errors?.['email']) { Format d'email invalide. }
+            </small>
+          }
+        </div>
+
+        <!-- Password -->
+        <div class="field">
+          <label for="password">Mot de passe</label>
+          <div class="input-wrap">
+            <span class="input-icon">🔒</span>
+            <input
+              id="password"
+              [type]="showPassword() ? 'text' : 'password'"
+              formControlName="password"
+              placeholder="••••••••"
+              autocomplete="current-password"
+            />
+            <button
+              type="button"
+              class="input-toggle"
+              (click)="togglePassword()"
+              [attr.aria-label]="showPassword() ? 'Masquer le mot de passe' : 'Afficher le mot de passe'"
+            >
+              {{ showPassword() ? '🙈' : '👁️' }}
+            </button>
+          </div>
+          @if (f.password.touched && f.password.invalid) {
+            <small class="field-error">
+              @if (f.password.errors?.['required']) { Le mot de passe est obligatoire. }
+              @if (f.password.errors?.['minlength']) { Au moins 6 caractères. }
+            </small>
+          }
+        </div>
+
+        <!-- Mot de passe oublié -->
+        <div class="form-link-right">
+          <a href="#">Mot de passe oublié ?</a>
+        </div>
+
+        <!-- CTA -->
+        <button
+          type="submit"
+          class="btn-cta"
+          [disabled]="loginForm.invalid || envoiEnCours()"
+        >
+          @if (envoiEnCours()) {
+            <span class="spinner"></span>
+            Connexion en cours...
+          } @else {
+            Se connecter
+          }
+        </button>
+
+        <!-- Divider -->
+        <div class="auth-divider">
+          <span class="line"></span>
+          <span class="text">ou</span>
+          <span class="line"></span>
+        </div>
+
+        <!-- Liens secondaires -->
+        <div class="form-link-center">
+          Pas encore inscrit ?
+          <a [routerLink]="['/register']">Créer un compte</a>
+        </div>
+
+        <div class="form-link-center pro-link">
+          <a [routerLink]="['/register-transporteur']">
+            Vous êtes transporteur ? Inscription pro
+          </a>
+        </div>
+
+      </form>
     </div>
-
-        <!-- Bouton : désactivé si invalide ou en cours d'envoi -->
-    <button
-      type="submit"
-      class="btn btn-primary btn-submit"
-      [disabled]="loginForm.invalid || envoiEnCours()"
-    >
-      @if (envoiEnCours()) { Connexion en cours... }
-      @else { Se connecter }
-    </button>
-
-        <!-- Lien vers la page d'inscription -->
-    <p class="auth-footer">
-      Pas encore de compte ?
-      <a [routerLink]="['/register']">Créer un compte</a>
-    </p>
-
-  </form>
+  </main>
 
 </div>

@@ -1,115 +1,306 @@
-.btn-back {
+// ============================================
+// DÉTAIL TRANSPORTEUR
+// ============================================
+
+.detail-page {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: var(--space-xl) var(--space-md);
+
+  @media (min-width: 768px) { padding: var(--space-2xl) var(--space-lg); }
+}
+
+
+.back-link {
   display: inline-block;
-  margin-bottom: 1.5rem;
+  margin-bottom: var(--space-md);
   color: var(--color-text-light);
-  font-weight: 500;
+  font-size: var(--text-sm);
+  font-weight: var(--font-medium);
+  text-decoration: none;
+
+  &:hover { color: var(--color-primary); text-decoration: none; }
+}
+
+
+// ÉTATS
+.loading,
+.empty-state {
+  text-align: center;
+  padding: var(--space-3xl);
+  background: white;
+  border-radius: 24px;
+  border: 1px solid var(--color-border-light);
+
+  .empty-icon { font-size: 3rem; margin-bottom: var(--space-md); }
+  h3 { font-size: var(--text-xl); margin: 0 0 var(--space-sm) 0; }
+  p { color: var(--color-text-light); margin: 0 0 var(--space-md) 0; }
+}
+
+.btn-primary-pill {
+  display: inline-block;
+  padding: var(--space-sm) var(--space-lg);
+  background: var(--color-primary);
+  color: white;
+  border-radius: var(--radius-full);
+  font-weight: var(--font-semibold);
+  text-decoration: none;
+  transition: all var(--transition-base);
 
   &:hover {
-    color: var(--color-primary);
+    background: var(--color-primary-dark);
+    color: white;
     text-decoration: none;
   }
 }
 
-.detail-card {
-  background: var(--color-white);
-  border-radius: var(--radius);
-  box-shadow: var(--shadow-lg);
+
+// ============================================
+// HERO
+// ============================================
+.detail-hero {
+  position: relative;
+  border-radius: 28px;
   overflow: hidden;
-}
+  margin-bottom: var(--space-xl);
+  aspect-ratio: 21 / 9;
+  background: var(--color-bg-soft);
 
-.detail-image {
-  width: 100%;
-  height: 350px;
-  object-fit: cover;
-}
-
-.detail-body {
-  padding: 2rem;
-}
-
-.detail-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 0.5rem;
-  flex-wrap: wrap;
-  gap: 1rem;
-
-  h1 { margin: 0; }
-}
-
-.badge {
-  padding: 0.4rem 0.8rem;
-  border-radius: 999px;
-  font-size: 0.85rem;
-  font-weight: 600;
-  color: white;
-
-  &.badge-success { background: var(--color-success); }
-  &.badge-danger  { background: var(--color-danger); }
-}
-
-.note {
-  color: var(--color-warning);
-  font-size: 1.1rem;
-  margin-bottom: 1.5rem;
-}
-
-.description {
-  font-size: 1.05rem;
-  color: var(--color-text-light);
-  margin-bottom: 2rem;
-  line-height: 1.7;
-}
-
-.info-section {
-  margin-bottom: 1.5rem;
-  padding-bottom: 1.5rem;
-  border-bottom: 1px solid var(--color-border);
-
-  &:last-of-type { border-bottom: none; }
-
-  h2 {
-    font-size: 1.1rem;
-    color: var(--color-primary);
-    margin-bottom: 0.75rem;
+  .hero-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
   }
 }
 
-.destinations {
+.hero-badge {
+  position: absolute;
+  top: var(--space-lg);
+  right: var(--space-lg);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  padding: 0.4rem 0.8rem;
+  border-radius: var(--radius-full);
+  font-size: var(--text-sm);
+  font-weight: var(--font-semibold);
+  backdrop-filter: blur(8px);
+  box-shadow: var(--shadow-md);
+
+  .hero-badge-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: currentColor;
+    animation: pulse 2s infinite;
+  }
+
+  &.hero-badge-dispo {
+    background: rgba(220, 252, 231, 0.95);
+    color: #15803d;
+  }
+  &.hero-badge-occupe {
+    background: rgba(254, 226, 226, 0.95);
+    color: #dc2626;
+  }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+
+// ============================================
+// GRID PRINCIPAL
+// ============================================
+.detail-grid {
+  display: grid;
+  gap: var(--space-lg);
+  grid-template-columns: 1fr;
+
+  @media (min-width: 1024px) {
+    grid-template-columns: 1.6fr 1fr;
+  }
+}
+
+
+// COLONNE PRINCIPALE
+.detail-card {
+  background: white;
+  border: 1px solid var(--color-border-light);
+  border-radius: 28px;
+  padding: var(--space-xl);
+  box-shadow: var(--shadow-xs);
+}
+
+.detail-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--space-md);
+  margin-bottom: var(--space-md);
+
+  h1 {
+    font-size: var(--text-3xl);
+    font-weight: var(--font-bold);
+    letter-spacing: -0.02em;
+    margin: 0 0 var(--space-xs) 0;
+    color: var(--color-text);
+  }
+}
+
+.detail-rating {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+
+  strong {
+    color: var(--color-accent-dark);
+    font-weight: var(--font-bold);
+    font-size: var(--text-base);
+  }
+}
+
+.detail-description {
+  color: var(--color-text-muted);
+  font-size: var(--text-base);
+  line-height: 1.7;
+  margin: 0 0 var(--space-xl) 0;
+}
+
+.detail-section {
+  border-top: 1px solid var(--color-border-light);
+  padding-top: var(--space-lg);
+
+  h2 {
+    font-size: var(--text-base);
+    font-weight: var(--font-semibold);
+    margin: 0 0 var(--space-md) 0;
+    color: var(--color-text);
+  }
+}
+
+.dest-tags {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem;
+  gap: var(--space-xs);
 }
 
-.tag {
+.dest-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.35rem 0.8rem;
   background: var(--color-primary-light);
-  color: var(--color-primary-dark);
-  padding: 0.3rem 0.8rem;
-  border-radius: 999px;
-  font-size: 0.85rem;
-  font-weight: 500;
+  color: var(--color-primary);
+  border-radius: var(--radius-full);
+  font-size: var(--text-sm);
+  font-weight: var(--font-medium);
 }
 
-.prix-grand {
-  font-size: 1.5rem;
-  font-weight: 700;
-  color: var(--color-success);
+
+// ============================================
+// SIDEBAR
+// ============================================
+.detail-side {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
 }
 
-.btn-large {
+.side-card {
+  background: white;
+  border: 1px solid var(--color-border-light);
+  border-radius: 24px;
+  padding: var(--space-lg);
+  box-shadow: var(--shadow-xs);
+}
+
+.side-card-cta {
+  background: linear-gradient(135deg, #ecfccb 0%, #dcfce7 100%);
+  border-color: #bbf7d0;
+}
+
+.side-label {
+  font-size: var(--text-sm);
+  color: var(--color-text-light);
+  margin: 0 0 var(--space-xs) 0;
+}
+
+.side-price {
+  font-size: 2.25rem;
+  font-weight: var(--font-bold);
+  letter-spacing: -0.025em;
+  margin: 0 0 var(--space-md) 0;
+  color: var(--color-text);
+
+  small {
+    font-size: 1rem;
+    font-weight: var(--font-semibold);
+    color: var(--color-text-light);
+    margin-left: 0.25rem;
+  }
+}
+
+.side-cta {
   display: block;
   width: 100%;
   text-align: center;
-  padding: 1rem;
-  font-size: 1.05rem;
-  margin-top: 1rem;
+  padding: var(--space-md);
+  background: var(--color-primary);
+  color: white;
+  border-radius: var(--radius-xl);
+  font-weight: var(--font-semibold);
+  text-decoration: none;
+  box-shadow: 0 6px 16px rgba(21, 128, 61, 0.25);
+  transition: all var(--transition-base);
+
+  &:hover:not(.disabled) {
+    background: var(--color-primary-dark);
+    color: white;
+    text-decoration: none;
+    transform: translateY(-1px);
+    box-shadow: 0 8px 20px rgba(21, 128, 61, 0.35);
+  }
+
+  &.disabled {
+    pointer-events: none;
+    opacity: 0.5;
+  }
 }
 
-.not-found {
-  text-align: center;
-  padding: 4rem 2rem;
+.side-warning {
+  margin: var(--space-sm) 0 0 0;
+  font-size: var(--text-xs);
+  color: #b45309;
+}
 
-  h1 { margin-bottom: 1rem; }
-  p { margin-bottom: 2rem; color: var(--color-text-light); }
+.side-phone {
+  display: block;
+  font-size: var(--text-lg);
+  font-weight: var(--font-semibold);
+  color: var(--color-primary);
+  text-decoration: none;
+
+  &:hover { color: var(--color-primary-dark); text-decoration: none; }
+}
+
+
+// Bloc confiance
+.side-trust {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: var(--space-md);
+  background: var(--color-bg-soft);
+  border-radius: var(--radius-xl);
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+
+  .side-trust-icon {
+    font-size: 1.25rem;
+    flex-shrink: 0;
+  }
+
+  p { margin: 0; line-height: 1.5; }
 }

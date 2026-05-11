@@ -34,18 +34,18 @@ export class AuthService {
   
   
   constructor() {
-    this.restaurerSession();
-    this.ecouterChangements();
-  }
+  this.ecouterChangements();
+}
 
-  // Au démarrage : récupère la session si elle existe déjà
-  private async restaurerSession(): Promise<void> {
-    const { data } = await this.supabase.client.auth.getSession();
-    this.currentUser.set(data.session?.user ?? null);
-    if (data.session?.user) {
-      this.chargerProfil(data.session.user.id);
-    }
+
+// Appelée au démarrage de l'app (bloque jusqu'à la restauration)
+async attendreSession(): Promise<void> {
+  const { data } = await this.supabase.client.auth.getSession();
+  this.currentUser.set(data.session?.user ?? null);
+  if (data.session?.user) {
+    await this.chargerProfil(data.session.user.id);
   }
+}
 
   // Écoute permanente : se déclenche à chaque login/logout/refresh
   private ecouterChangements(): void {
@@ -163,6 +163,29 @@ export class AuthService {
       map((response) => {
         if (response.error) throw new Error(response.error.message);
       }),
+    );
+  }
+
+    // Met à jour le profil de l'utilisateur connecté (nom, téléphone)
+  updateProfil(changes: { nom?: string; telephone?: string }): Observable<void> {
+    const userId = this.currentUser()?.id;
+    if (!userId) {
+      return throwError(() => new Error('Utilisateur non connecté.'));
+    }
+
+    return defer(() =>
+      this.supabase.client
+        .from('profiles')
+        .update(changes)
+        .eq('id', userId)
+        .select()
+        .single()
+    ).pipe(
+      map(response => {
+        if (response.error) throw new Error(response.error.message);
+        // Met à jour le signal local pour que la navbar se rafraîchisse
+        this.currentProfile.set(response.data as Profile);
+      })
     );
   }
 }

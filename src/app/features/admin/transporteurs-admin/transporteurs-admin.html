@@ -1,0 +1,101 @@
+<div class="admin-page">
+
+  <header class="admin-head">
+    <a [routerLink]="['/admin']" class="back-link">← Retour au dashboard</a>
+    <div class="admin-head-text">
+      <h1>🚚 Transporteurs</h1>
+      <p>{{ transporteurs().length }} transporteur(s) inscrit(s) sur la plateforme.</p>
+    </div>
+  </header>
+
+
+  @if (chargement()) {
+    <div class="loading">⏳ Chargement des transporteurs...</div>
+  }
+
+  @else if (transporteurs().length === 0) {
+    <div class="empty-state">
+      <div class="empty-icon">📭</div>
+      <h3>Aucun transporteur</h3>
+      <p>Aucun transporteur inscrit sur la plateforme.</p>
+    </div>
+  }
+
+  @else {
+    <div class="trans-grid">
+      @for (t of transporteurs(); track t.id) {
+
+        <article class="trans-card" [class.trans-card-off]="!t.disponible">
+
+          <div class="trans-image">
+            <img [src]="t.imageUrl" [alt]="t.nom" />
+            <span
+              class="trans-badge"
+              [class.trans-badge-on]="t.disponible"
+              [class.trans-badge-off]="!t.disponible"
+            >
+              <span class="trans-badge-dot"></span>
+              {{ t.disponible ? 'Disponible' : 'Désactivé' }}
+            </span>
+          </div>
+
+          <div class="trans-body">
+            <div class="trans-head">
+              <h3>{{ t.nom }}</h3>
+              <span class="trans-rating">⭐ {{ t.noteEtoiles }}</span>
+            </div>
+
+            <p class="trans-description">{{ t.description }}</p>
+
+            <div class="trans-info">
+              <div class="info-row">
+                <span class="info-ico">📞</span>
+                <span class="info-value">{{ t.telephone }}</span>
+              </div>
+              <div class="info-row">
+                <span class="info-ico">💰</span>
+                <span class="info-value">{{ t.prixDepart | number }} FCFA</span>
+              </div>
+              <div class="info-row">
+                <span class="info-ico">🆔</span>
+                <span class="info-value">#{{ t.id }}</span>
+              </div>
+            </div>
+
+            <div class="trans-tags">
+              @for (dest of t.destinations.slice(0, 3); track dest) {
+                <span class="trans-tag">{{ dest }}</span>
+              }
+              @if (t.destinations.length > 3) {
+                <span class="trans-tag trans-tag-more">+{{ t.destinations.length - 3 }}</span>
+              }
+            </div>
+
+            <div class="trans-actions">
+              <button
+                (click)="toggleDisponibilite(t)"
+                [disabled]="actionEnCours() === t.id"
+                class="action-btn"
+                [class.action-warning]="t.disponible"
+                [class.action-success]="!t.disponible"
+              >
+                @if (t.disponible) { 🚫 Désactiver }
+                @else { ✓ Activer }
+              </button>
+
+              <button
+                (click)="supprimer(t)"
+                [disabled]="actionEnCours() === t.id"
+                class="action-btn action-danger"
+              >
+                🗑️
+              </button>
+            </div>
+          </div>
+
+        </article>
+      }
+    </div>
+  }
+
+</div>

@@ -5,6 +5,9 @@ import { RouterLink } from '@angular/router';
 import { Transporteur } from '../../../core/models/transporteur.model';
 import { TransporteurService } from '../../../core/services/transporteur';
 
+type FiltreDispo = 'tous' | 'disponible' | 'occupe';
+type Tri = 'note' | 'prix-asc' | 'prix-desc';
+
 @Component({
   selector: 'app-transporteur-list',
   imports: [CommonModule, FormsModule, RouterLink],
@@ -13,39 +16,67 @@ import { TransporteurService } from '../../../core/services/transporteur';
 })
 export class TransporteurList implements OnInit {
 
-  // Injection du service qui parle à Supabase
   private service = inject(TransporteurService);
 
-  // États du composant — tous des SIGNALS car Angular 21 est en mode zoneless
-  // (sans signal, l'UI ne se met pas à jour quand la valeur change)
+  // États
   recherche = signal('');
+  destinationFiltre = signal('tous');
+  dispoFiltre = signal<FiltreDispo>('tous');
+  triFiltre = signal<Tri>('note');
+
   transporteurs = signal<Transporteur[]>([]);
   chargement = signal(true);
   erreur = signal<string | null>(null);
 
 
-  // COMPUTED — recalcule la liste filtrée dès que 'recherche' OU 'transporteurs' change
-  transporteursFiltres = computed(() => {
-    const motCle = this.recherche().trim().toLowerCase();
-    const liste = this.transporteurs();
-
-    if (!motCle) return liste;
-
-    return liste.filter(
-      (t) =>
-        t.destinations.some((dest) => dest.toLowerCase().includes(motCle)) ||
-        t.nom.toLowerCase().includes(motCle),
-    );
+  // Liste des destinations uniques (pour le filtre dropdown)
+  destinationsUniques = computed(() => {
+    const set = new Set<string>();
+    this.transporteurs().forEach(t => t.destinations.forEach(d => set.add(d)));
+    return Array.from(set).sort();
   });
 
 
-  // ngOnInit — appelé une fois quand le composant est prêt → on lance l'appel API
+  // Liste filtrée et triée
+  transporteursFiltres = computed(() => {
+    const motCle = this.recherche().trim().toLowerCase();
+    const dest = this.destinationFiltre();
+    const dispo = this.dispoFiltre();
+    const tri = this.triFiltre();
+
+    let liste = [...this.transporteurs()];
+
+    // Filtre recherche texte
+    if (motCle) {
+      liste = liste.filter(t =>
+        t.destinations.some(d => d.toLowerCase().includes(motCle)) ||
+        t.nom.toLowerCase().includes(motCle)
+      );
+    }
+
+    // Filtre destination
+    if (dest !== 'tous') {
+      liste = liste.filter(t => t.destinations.includes(dest));
+    }
+
+    // Filtre disponibilité
+    if (dispo === 'disponible')   liste = liste.filter(t => t.disponible);
+    else if (dispo === 'occupe')  liste = liste.filter(t => !t.disponible);
+
+    // Tri
+    if (tri === 'note')           liste.sort((a, b) => b.noteEtoiles - a.noteEtoiles);
+    else if (tri === 'prix-asc')  liste.sort((a, b) => a.prixDepart - b.prixDepart);
+    else if (tri === 'prix-desc') liste.sort((a, b) => b.prixDepart - a.prixDepart);
+
+    return liste;
+  });
+
+
   ngOnInit(): void {
     this.chargerTransporteurs();
   }
 
 
-  // Méthode séparée pour pouvoir relancer le chargement (bouton "Réessayer")
   chargerTransporteurs(): void {
     this.chargement.set(true);
     this.erreur.set(null);
@@ -61,5 +92,11 @@ export class TransporteurList implements OnInit {
         this.chargement.set(false);
       },
     });
+  }
+
+
+  // Génère 1 lettre pour le logo placeholder
+  initiale(nom: string): string {
+    return nom.charAt(0).toUpperCase();
   }
 }

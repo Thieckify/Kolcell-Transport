@@ -1,186 +1,161 @@
-<div class="container">
-  <header class="page-header">
+<div class="form-page">
+
+  <a [routerLink]="['/mes-commandes']" class="back-link">← Retour à mes commandes</a>
+
+  <header class="form-head">
     <h1>📦 Nouvelle commande</h1>
-    <p>Remplissez les informations pour réserver votre transport</p>
+    <p>Remplissez les informations ci-dessous pour réserver votre transport.</p>
   </header>
 
-  <!-- Messages — les signals se lisent avec () -->
+
+  <!-- Messages -->
   @if (messageSucces()) {
-    <div class="alert alert-success">{{ messageSucces() }}</div>
+    <div class="form-alert form-alert-success">
+      <span>✅</span>
+      <p>{{ messageSucces() }}</p>
+    </div>
   }
   @if (messageErreur()) {
-    <div class="alert alert-danger">{{ messageErreur() }}</div>
+    <div class="form-alert form-alert-error">
+      <span>❌</span>
+      <p>{{ messageErreur() }}</p>
+    </div>
   }
 
-  <!-- [formGroup] lie le HTML à l'objet commandeForm
-       (ngSubmit) appelle onSubmit() à la soumission -->
-  <form [formGroup]="commandeForm" (ngSubmit)="onSubmit()" class="card">
-    <!-- Transporteur (menu déroulant chargé depuis Supabase) -->
-    <div class="form-group">
+
+  <form [formGroup]="commandeForm" (ngSubmit)="onSubmit()" class="form-card">
+
+    <!-- Transporteur -->
+    <div class="field">
       <label for="transporteurNom">Transporteur *</label>
       <select id="transporteurNom" formControlName="transporteurNom">
-        <option value="">-- Choisir un transporteur --</option>
+        <option value="">— Choisir un transporteur —</option>
         @for (t of transporteurs(); track t.id) {
-          <!-- Désactive l'option si le transporteur n'est pas disponible -->
           <option [value]="t.nom" [disabled]="!t.disponible">
             {{ t.nom }} {{ !t.disponible ? '(indisponible)' : '' }}
           </option>
         }
       </select>
       @if (f.transporteurNom.touched && f.transporteurNom.invalid) {
-        <small class="error">Choisissez un transporteur.</small>
+        <small class="field-error">Choisissez un transporteur.</small>
       }
     </div>
 
-    <!-- Nom client -->
-    <div class="form-group">
-      <label for="nomClient">Nom complet *</label>
-      <input
-        id="nomClient"
-        type="text"
-        formControlName="nomClient"
-        placeholder="Ex: Aminata Diop"
-      />
-      @if (f.nomClient.touched && f.nomClient.invalid) {
-        <small class="error">
-          @if (f.nomClient.errors?.['required']) {
-            Le nom est obligatoire.
-          }
-          @if (f.nomClient.errors?.['minlength']) {
-            Au moins 3 caractères.
-          }
-        </small>
-      }
+    <!-- Nom + Téléphone -->
+    <div class="field-row">
+      <div class="field">
+        <label for="nomClient">Nom complet *</label>
+        <input id="nomClient" type="text" formControlName="nomClient" placeholder="Ex: Aminata Diop" />
+        @if (f.nomClient.touched && f.nomClient.invalid) {
+          <small class="field-error">
+            @if (f.nomClient.errors?.['required']) { Le nom est obligatoire. }
+            @if (f.nomClient.errors?.['minlength']) { Au moins 3 caractères. }
+          </small>
+        }
+      </div>
+
+      <div class="field">
+        <label for="telephone">Téléphone *</label>
+        <input id="telephone" type="tel" formControlName="telephone" placeholder="+221 77 123 45 67" />
+        @if (f.telephone.touched && f.telephone.invalid) {
+          <small class="field-error">
+            @if (f.telephone.errors?.['required']) { Téléphone obligatoire. }
+            @if (f.telephone.errors?.['pattern']) { Format invalide. }
+          </small>
+        }
+      </div>
     </div>
 
-    <!-- Téléphone -->
-    <div class="form-group">
-      <label for="telephone">Téléphone *</label>
-      <input
-        id="telephone"
-        type="tel"
-        formControlName="telephone"
-        placeholder="+221 77 123 45 67"
-      />
-      @if (f.telephone.touched && f.telephone.invalid) {
-        <small class="error">
-          @if (f.telephone.errors?.['required']) {
-            Le téléphone est obligatoire.
-          }
-          @if (f.telephone.errors?.['pattern']) {
-            Format invalide (ex: +221 77 123 45 67).
-          }
-        </small>
-      }
-    </div>
 
-    <!-- Villes (2 colonnes) -->
-    <div class="form-row">
-      <div class="form-group">
+    <!-- Trajet -->
+    <h2 class="form-section-title">🗺️ Trajet</h2>
+    <div class="field-row">
+      <div class="field">
         <label for="villeDepart">Ville de départ *</label>
         <select id="villeDepart" formControlName="villeDepart">
-          <option value="">-- Choisir --</option>
+          <option value="">— Choisir —</option>
           @for (v of villes; track v) {
             <option [value]="v">{{ v }}</option>
           }
         </select>
         @if (f.villeDepart.touched && f.villeDepart.invalid) {
-          <small class="error">Choisissez une ville de départ.</small>
+          <small class="field-error">Choisissez une ville de départ.</small>
         }
       </div>
 
-      <div class="form-group">
+      <div class="field">
         <label for="villeArrivee">Ville d'arrivée *</label>
-
-        <!-- Désactivé tant qu'aucun transporteur n'est choisi -->
-        <select
-          id="villeArrivee"
-          formControlName="villeArrivee"
-          [disabled]="!transporteurSelectionne()"
-        >
+        <select id="villeArrivee" formControlName="villeArrivee" [disabled]="!transporteurSelectionne()">
           <option value="">
-            @if (!transporteurSelectionne()) {
-              -- Choisissez d'abord un transporteur --
-            } @else {
-              -- Choisir --
-            }
+            @if (!transporteurSelectionne()) { — Choisissez d'abord un transporteur — }
+            @else { — Choisir — }
           </option>
-
-          <!-- N'affiche QUE les destinations desservies par le transporteur choisi -->
           @for (v of destinationsDisponibles(); track v) {
             <option [value]="v">{{ v }}</option>
           }
         </select>
-
-        <!-- Petite info sous le champ -->
         @if (transporteurSelectionne()) {
-          <small class="info-helper">
-            💡 {{ transporteurSelectionne()!.nom }} dessert :
-            {{ destinationsDisponibles().join(', ') }}
+          <small class="field-helper">
+            💡 {{ transporteurSelectionne()!.nom }} dessert : {{ destinationsDisponibles().join(', ') }}
           </small>
         }
-
         @if (f.villeArrivee.touched && f.villeArrivee.invalid) {
-          <small class="error">Choisissez une ville d'arrivée.</small>
+          <small class="field-error">Choisissez une ville d'arrivée.</small>
         }
       </div>
     </div>
 
-    <!-- Description -->
-    <div class="form-group">
-      <label for="description">Description du colis *</label>
+
+    <!-- Colis -->
+    <h2 class="form-section-title">📦 Colis</h2>
+    <div class="field">
+      <label for="description">Description *</label>
       <textarea
         id="description"
         formControlName="description"
         rows="3"
-        placeholder="Ex: Carton de matériel électronique, fragile"
+        placeholder="Ex: Carton de matériel électronique, fragile..."
       ></textarea>
       @if (f.description.touched && f.description.invalid) {
-        <small class="error">
-          @if (f.description.errors?.['required']) {
-            La description est obligatoire.
-          }
-          @if (f.description.errors?.['minlength']) {
-            Au moins 10 caractères.
-          }
+        <small class="field-error">
+          @if (f.description.errors?.['required']) { Description obligatoire. }
+          @if (f.description.errors?.['minlength']) { Au moins 10 caractères. }
         </small>
       }
     </div>
 
-    <!-- Poids + Date (2 colonnes) -->
-    <div class="form-row">
-      <div class="form-group">
+    <div class="field-row">
+      <div class="field">
         <label for="poids">Poids (kg) *</label>
         <input id="poids" type="number" formControlName="poids" min="0.1" step="0.1" />
         @if (f.poids.touched && f.poids.invalid) {
-          <small class="error">Le poids doit être supérieur à 0.</small>
+          <small class="field-error">Le poids doit être supérieur à 0.</small>
         }
       </div>
 
-      <div class="form-group">
-        <label for="dateRdv">Date de rendez-vous *</label>
+      <div class="field">
+        <label for="dateRdv">Date de RDV *</label>
         <input id="dateRdv" type="date" formControlName="dateRdv" />
         @if (f.dateRdv.touched && f.dateRdv.invalid) {
-          <small class="error">Choisissez une date.</small>
+          <small class="field-error">Choisissez une date.</small>
         }
       </div>
     </div>
 
-    <!-- Bouton de soumission — désactivé pendant l'envoi ou si invalide -->
+
+    <!-- Bouton -->
     <button
       type="submit"
-      class="btn btn-primary btn-submit"
+      class="form-cta"
       [disabled]="commandeForm.invalid || envoiEnCours()"
     >
       @if (envoiEnCours()) {
-        Envoi en cours...
+        <span class="form-spinner"></span> Envoi en cours...
       } @else {
-        Valider la commande
+        📦 Valider la commande
       }
     </button>
 
-    <p class="debug">
-      État : <strong>{{ commandeForm.valid ? '✅ Valide' : '❌ Invalide' }}</strong>
-    </p>
   </form>
+
 </div>

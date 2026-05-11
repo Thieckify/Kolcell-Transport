@@ -1,0 +1,200 @@
+// ============================================
+// DÉTAIL COMMANDE — Carte Leaflet
+// ============================================
+
+.detail-page {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: var(--space-xl) var(--space-md);
+
+  @media (min-width: 768px) { padding: var(--space-2xl) var(--space-lg); }
+}
+
+.back-link {
+  display: inline-block;
+  margin-bottom: var(--space-md);
+  color: var(--color-text-light);
+  font-size: var(--text-sm);
+  font-weight: var(--font-medium);
+  text-decoration: none;
+
+  &:hover { color: var(--color-primary); text-decoration: none; }
+}
+
+
+.loading,
+.empty-state {
+  text-align: center;
+  padding: var(--space-3xl);
+  background: white;
+  border-radius: 24px;
+  border: 1px solid var(--color-border-light);
+
+  .empty-icon { font-size: 3rem; margin-bottom: var(--space-md); }
+  h3 { font-size: var(--text-xl); margin: 0 0 var(--space-sm) 0; }
+  p { color: var(--color-text-light); margin: 0; }
+}
+
+
+// HEADER
+.detail-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--space-md);
+  flex-wrap: wrap;
+  margin-bottom: var(--space-xl);
+
+  h1 {
+    font-size: var(--text-3xl);
+    font-weight: var(--font-bold);
+    letter-spacing: -0.02em;
+    margin: 0 0 var(--space-xs) 0;
+  }
+
+  p { color: var(--color-text-light); margin: 0; }
+}
+
+.cmd-id-pill {
+  display: inline-block;
+  padding: 0.2rem 0.7rem;
+  background: var(--color-primary-light);
+  color: var(--color-primary);
+  border-radius: var(--radius-full);
+  font-size: var(--text-xs);
+  font-weight: var(--font-semibold);
+  letter-spacing: 0.05em;
+  margin-bottom: var(--space-sm);
+}
+
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.3rem 0.8rem;
+  border-radius: var(--radius-full);
+  font-size: var(--text-sm);
+  font-weight: var(--font-semibold);
+  white-space: nowrap;
+
+  &.status-en_attente { background: #fef3c7; color: #b45309; }
+  &.status-acceptee   { background: #dbeafe; color: #1d4ed8; }
+  &.status-en_route   { background: #ede9fe; color: #6d28d9; }
+  &.status-livree     { background: #dcfce7; color: #15803d; }
+  &.status-annulee    { background: #fee2e2; color: #dc2626; }
+}
+
+
+// GRID
+.detail-grid {
+  display: grid;
+  gap: var(--space-lg);
+  grid-template-columns: 1fr;
+
+  @media (min-width: 1024px) {
+    grid-template-columns: 1.6fr 1fr;
+  }
+}
+
+
+// MAP
+.map-wrap {
+  background: white;
+  border: 1px solid var(--color-border-light);
+  border-radius: 28px;
+  padding: var(--space-lg);
+  box-shadow: var(--shadow-xs);
+}
+
+.map-head {
+  margin-bottom: var(--space-md);
+
+  h2 {
+    font-size: var(--text-lg);
+    font-weight: var(--font-semibold);
+    margin: 0 0 var(--space-xs) 0;
+  }
+
+  small {
+    color: var(--color-text-light);
+    font-size: var(--text-xs);
+  }
+}
+
+.map-container {
+  height: 480px;
+  width: 100%;
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  background: var(--color-bg-soft);
+  z-index: 1;
+}
+
+.map-footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-md);
+  margin-top: var(--space-md);
+  padding: var(--space-sm);
+  background: var(--color-bg-soft);
+  border-radius: var(--radius-xl);
+  font-size: var(--text-sm);
+
+  .map-pin { font-weight: var(--font-semibold); }
+  .map-arrow { color: var(--color-primary); font-weight: var(--font-bold); }
+}
+
+
+// SIDEBAR
+.detail-side {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.side-card {
+  background: white;
+  border: 1px solid var(--color-border-light);
+  border-radius: 28px;
+  padding: var(--space-lg);
+  box-shadow: var(--shadow-xs);
+
+  h2 {
+    font-size: var(--text-lg);
+    font-weight: var(--font-semibold);
+    margin: 0 0 var(--space-md) 0;
+  }
+}
+
+.info-line {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--space-sm) 0;
+  border-bottom: 1px solid var(--color-border-light);
+  font-size: var(--text-sm);
+
+  &:last-child { border-bottom: none; }
+
+  .info-label {
+    color: var(--color-text-light);
+  }
+
+  strong {
+    color: var(--color-text);
+    font-weight: var(--font-semibold);
+    text-align: right;
+  }
+
+  &.info-line-desc {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-xs);
+
+    p {
+      margin: 0;
+      color: var(--color-text);
+      line-height: 1.5;
+    }
+  }
+}
